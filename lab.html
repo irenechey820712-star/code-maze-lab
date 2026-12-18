@@ -110,6 +110,7 @@ dialog.is-closing::backdrop{animation:cml-fade-out .2s ease-in forwards}
   .cml-attn,.cml-attn-hint{animation:none;outline:3px solid #f0b145;outline-offset:2px}
 }
 </style>
+<style>/* 루미의 첫번째 모험(첫 화면)으로 돌아가는 버튼 */a.top-btn.back-lumi{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:#5b2bb5;border-color:#cdb8f0;background:#f6f0ff}a.top-btn.back-lumi:active{background:#ebe0ff}a.top-btn.back-lumi:focus-visible{outline:3px solid #8a4fe0;outline-offset:2px}</style>
 </head>
 <body>
 <div class="shell">
@@ -124,7 +125,7 @@ dialog.is-closing::backdrop{animation:cml-fade-out .2s ease-in forwards}
   <div class="sidebar-foot"><span class="live-dot"></span> 내 기기에 학습 기록 저장</div>
 </aside>
 <main class="workspace">
-<header class="topbar"><div class="mobile-brand">⌘ CODE MAZE LAB</div><div id="breadcrumb" class="breadcrumb">학습실 / 1차시</div><div class="top-actions"><button class="top-btn" id="openGuide">? 사용법</button><button class="top-btn" id="openRecords">▤ 기록</button><button class="top-btn" id="openTools">☰ 도구</button></div></header>
+<header class="topbar"><div class="mobile-brand">⌘ CODE MAZE LAB</div><div id="breadcrumb" class="breadcrumb">학습실 / 1차시</div><div class="top-actions"><a class="top-btn back-lumi" href="index.html" aria-label="루미의 첫번째 모험으로 돌아가기"><span aria-hidden="true">←</span> 루미로</a><button class="top-btn" id="openGuide">? 사용법</button><button class="top-btn" id="openRecords">▤ 기록</button><button class="top-btn" id="openTools">☰ 도구</button></div></header>
 <div class="content" id="labView">
 <div class="mission-heading"><div><span class="eyebrow" id="lessonLabel">1차시 · 순차</span><h1 id="missionTitle">첫 번째 보석</h1><p id="missionTask"></p></div><button class="outline-btn next-btn" id="nextMission">다음 미션 <span>›</span></button></div>
 <div class="lab-grid">
