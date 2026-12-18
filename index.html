@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182446"><title>CODE MAZE LAB 2.0 | 함수로 미로 탈출!</title>
+<meta name="description" content="Swift 기초 개념을 배우는 4차시 코딩 미로 실습실">
+<style>
+:root{--navy:#182446;--ink:#15243c;--muted:#6a7892;--blue:#4968e8;--bg:#f2f5fa;--line:#dce3ee;--white:#fff;--rose:#e15393;--teal:#13896f;font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,textarea,select,input{font:inherit}button{cursor:pointer;border:0}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f0b145;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.48}button:hover:not(:disabled){filter:brightness(.96)}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}h2{font-size:1.06rem;letter-spacing:-.035em}h3{font-size:.9rem}small{font-size:.8rem}button{transition:background .15s,transform .15s}button:active:not(:disabled){transform:translateY(1px)}.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100dvh}.sidebar{background:var(--navy);color:#fff;padding:27px 18px 18px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;align-self:start;height:100dvh;overflow:auto}.brand{display:flex;align-items:center;gap:11px;font-size:1.05rem;font-weight:900;letter-spacing:.03em;line-height:1.1;padding:4px 4px 9px}.brandmark{background:#f4adcf;color:#192441;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.65rem;flex-shrink:0}.brand-lab{color:#f4adcf;margin-left:5px}.brand small{display:block;font-weight:500;color:#b6c4e0;letter-spacing:0;font-size:.78rem;margin-top:7px}.progress-card{background:#263552;padding:15px 14px;border:1px solid #3b4a69;border-radius:13px}.progress-top{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:#d8e1f5}.progress-top strong{color:#e9f1ff}.progress-track{height:7px;background:#435171;border-radius:8px;margin:12px 0 7px;overflow:hidden}.progress-track i{background:#f3acd0;display:block;height:100%;width:0;border-radius:8px;transition:width .25s}.progress-bottom{font-size:.76rem;color:#b2bfd9}nav{display:flex;flex-direction:column;gap:8px}.lesson-group{margin:0 0 4px}.lesson-btn{display:flex;gap:10px;align-items:center;width:100%;padding:12px 9px;border-radius:9px;color:#e3e9f7;background:transparent;text-align:left}.lesson-btn:hover,.lesson-btn.active{background:#303f60}.lesson-num{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:.86rem;flex:none;color:#fff;background:#46577b}.lesson-btn.active .lesson-num{background:#f3acd0;color:#152440}.lesson-text{flex:1;font-weight:650;font-size:.92rem;line-height:1.4}.lesson-text small{display:block;color:#a4b2d0;font-size:.67rem;font-weight:500;letter-spacing:.06em}.lesson-count{font-size:.73rem;color:#b3c5e4}.mission-list{padding:5px 0 0 9px;margin-left:18px;border-left:1px solid #455677;display:grid;gap:3px}.mission-link{display:flex;align-items:center;text-align:left;width:100%;gap:8px;background:transparent;color:#bac9df;font-size:.84rem;padding:8px 8px;border-radius:7px}.mission-link.selected{background:#e8ecfa;color:#26345d;font-weight:700}.mission-link:not(.selected):hover{background:#304369}.dot{width:17px;display:inline-block;text-align:center;font-size:.75rem}.done-dot{color:#33cda5}.nav-bottom{display:flex;align-items:center;gap:12px;color:#dce5f7;background:transparent;padding:10px 9px;text-align:left;font-size:.9rem;border-top:1px solid #3b4a69}.navicon{width:22px;text-align:center;font-weight:700;color:#f4adcf}.sidebar-foot{margin-top:auto;font-size:.72rem;color:#a8b7d2;display:flex;gap:7px;align-items:center}.live-dot{background:#26c2a2;height:7px;width:7px;border-radius:50%;display:inline-block}.workspace{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 29px;gap:12px}.breadcrumb{font-size:.88rem;color:#6a7892}.mobile-brand{display:none}.top-actions{display:flex;gap:9px}.top-btn{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#3c4d70;font-size:.85rem;font-weight:650;white-space:nowrap}.content{max-width:1560px;padding:25px 28px 20px;margin:0 auto}.mission-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:12px}.eyebrow{font-size:.82rem;font-weight:800;color:#4968e8;display:inline-flex;align-items:center;gap:7px}.eyebrow:before{content:"";width:8px;height:8px;border-radius:2px;background:#4968e8;display:inline-block}.mission-heading h1{font-size:2.09rem;letter-spacing:-.065em;line-height:1.3;margin:5px 0 6px;font-weight:850}.mission-heading p{color:#53637d;line-height:1.5}.outline-btn,.secondary-btn{border:1px solid #d5deeb;border-radius:9px;background:white;color:#314668;font-weight:650;padding:10px 13px;font-size:.86rem;white-space:nowrap}.next-btn{white-space:nowrap;display:flex;align-items:center;gap:13px;margin-bottom:4px}.next-btn span{font-size:1.35rem;line-height:1}.lab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:stretch}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 4px 15px #20365706;min-width:0}.panel-header{padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-title,.support-header{display:flex;align-items:center;gap:11px}.tile-icon{border-radius:10px;min-width:40px;height:40px;display:grid;place-items:center;font-size:1.2rem;font-weight:850;flex-shrink:0}.tile-icon.blue{background:#e8ecff;color:#4865de}.tile-icon.pink{background:#fbe7f0;color:#c33d80}.tile-icon.amber{background:#fff1dc;color:#be7b11}.tile-icon.teal{background:#e0f6ef;color:#13896f}.tile-icon.violet{background:#efe8fb;color:#8559bb}.subtle{color:var(--muted);font-size:.78rem;display:block;margin-top:1px}.gem-pill{display:flex;align-items:center;gap:9px;color:#6c4abd;background:#f2ebff;border:1px solid #e5dbff;padding:8px 10px;border-radius:10px;white-space:nowrap;font-size:.84rem}.mini-gem,.gem-legend{width:13px;height:13px;background:linear-gradient(135deg,#d6b6fd,#a15cea 50%,#8442c7);transform:rotate(45deg);border-radius:2px;display:inline-block}.board-wrap{position:relative;margin:0 16px;background:#edf2fa;border-radius:13px;min-height:335px;border:1px solid #e0e7f2;padding:24px 18px 13px;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;background-image:radial-gradient(#ccd7e9 1px,transparent 1px);background-size:15px 15px}.board{display:grid;gap:3px;width:100%;max-width:475px;--cols:7;grid-template-columns:repeat(var(--cols),minmax(0,1fr));position:relative;padding:0;filter:drop-shadow(0 8px 5px #667a9b20)}.cell{aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:5px;background:#dce5f5;border:1px solid #cbd8ed;min-width:0}.cell.wall{background:linear-gradient(135deg,#657898,#4c607e);border:1px solid #435675;box-shadow:inset 0 3px 0 #8294b0,inset 0 -3px 0 #425571}.cell.path{background:#e5ebf7;box-shadow:inset 0 2px 0 #f9faff}.cell.visited{background:#cbd9ff;border-color:#b8c9f9}.cell.exit{background:#bce9d7;border-color:#7ec7a9;box-shadow:inset 0 2px 0 #e3ffef}.goal-sign{position:absolute;display:grid;place-items:center;width:65%;height:65%;border:2px solid #279579;border-radius:7px;color:#18745c;font-size:clamp(11px,1.35vw,20px);font-weight:900}.gem{width:45%;height:45%;transform:rotate(45deg);background:linear-gradient(135deg,#f0d6ff 8%,#b483f8 35%,#9358e4 65%,#7135be);border:1px solid #9c5de6;box-shadow:0 4px 4px #8b4bd640;position:relative;border-radius:3px}.gem:after{content:"";position:absolute;inset:6% 45% 45% 6%;background:#edd5ff88;border-radius:1px}.bot{position:absolute;z-index:2;left:11%;top:11%;width:78%;height:78%;transition:transform .15s;display:grid;place-items:center}.bot-body{width:87%;height:87%;border-radius:28%;position:relative;background:#f9b7ce;border:2px solid #b05b94;box-shadow:0 4px 0 #ba659a,0 6px 4px #7b639170;display:grid;place-items:center}.bot-face{width:72%;height:51%;background:#263a61;border-radius:24%;display:flex;align-items:center;justify-content:space-evenly}.bot-face i{width:15%;height:35%;background:#b9f6ed;border-radius:100%}.bot-nose{position:absolute;top:-22%;left:37%;width:26%;height:18%;background:#253f6a;clip-path:polygon(50% 0,100% 100%,0 100%)}.board-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px;font-size:.77rem;color:#5b6c87;align-items:center}.board-foot span{display:flex;align-items:center;gap:7px}.legend{height:13px;width:13px;font-style:normal;display:grid;place-items:center}.wall-legend{background:#617593;border-radius:3px}.robot-legend{background:#f8bcd1;color:#b05b94;border-radius:3px}.exit-legend{background:#bce9d7;color:#258c6e;border-radius:3px}.status-bar{display:flex;align-items:center;gap:10px;margin:14px 16px 0;padding:11px 13px;border:1px solid #e1e7f4;background:#f6f8fc;border-radius:11px;min-height:64px}.status-bar strong{font-size:.88rem}.status-bar p{color:#65738c;font-size:.83rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}.status-icon{font-size:1.4rem;color:#647de2;flex-shrink:0}.status-bar.good{background:#e8f8f0;border-color:#bde6d7}.status-bar.good strong,.status-bar.good .status-icon{color:#198064}.status-bar.bad{background:#fff0f1;border-color:#f4c7d1}.status-bar.bad strong,.status-bar.bad .status-icon{color:#b83660}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:15px 16px 17px}.primary-btn{background:#4562df;color:white;font-weight:750;border-radius:9px;padding:11px 18px;font-size:.91rem;box-shadow:0 2px 0 #304bb9;white-space:nowrap}.speed{margin-left:auto;display:flex;align-items:center;gap:6px;color:#71809b;font-size:.75rem}.speed select{padding:8px 5px;border:1px solid #dae1ed;border-radius:7px;color:#3e4f70;background:white;font-size:.8rem}.text-btn{background:transparent;color:#4562dc;font-weight:700;font-size:.82rem;padding:5px 0;text-align:left;white-space:nowrap}.editor-shell{margin:0 15px;background:#17243f;border-radius:11px;overflow:hidden;color:#deebff;border:1px solid #15203a}.editor-toolbar,.editor-foot{background:#22314f;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;font-size:.77rem;color:#b6c7e2;gap:5px}.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;background:#ed92ad;border-radius:50%}.dots i:nth-child(2){background:#edc27a}.dots i:nth-child(3){background:#80c7ae}.editor-body{display:flex;position:relative;height:264px;overflow:hidden}.gutter{width:38px;flex:none;background:#17243f;color:#6f86aa;text-align:right;padding:14px 8px 14px 0;font:14px/26px ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;user-select:none;border-right:1px solid #2c3b59}.gutter div.active-line{color:#ffe6a9;background:#3c4c6d;border-radius:4px}.editor-body textarea{width:100%;min-width:0;resize:none;border:none;outline:none;background:#17243f;color:#d9e9ff;caret-color:#f0b2d6;font:14px/26px ui-monospace,SFMono-Regular,Consolas,monospace;padding:14px 10px;tab-size:4;white-space:pre;overflow:auto;letter-spacing:0}.editor-body textarea:focus{outline:none}.editor-foot{border-top:1px solid #354463;color:#a8bad6;font-size:.75rem}.editor-foot strong{color:#f8b6d8}.commands-head{padding:14px 16px 7px;display:flex;align-items:center;justify-content:space-between;gap:6px}.commands-head span{color:#7a88a1;font-size:.69rem}.commands{padding:0 15px 16px;display:flex;flex-wrap:wrap;gap:7px}.cmd{padding:7px 8px;border:1px solid #dce3ee;background:#f7f9fd;color:#40609e;border-radius:6px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:600}.cmd.concept{color:#9a4682;background:#fdf3f9;border-color:#efd0e4}.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:18px}.support-card{display:flex;flex-direction:column;min-height:210px;padding:15px 14px}.support-header{gap:10px;margin-bottom:14px}.support-header .tile-icon{width:34px;min-width:34px;height:34px;font-size:1rem}.support-header h2{font-size:.99rem}.support-header .subtle{font-size:.72rem}.hint-content{background:#fff9ed;border:1px solid #f5e4bf;border-radius:9px;padding:11px;font-size:.85rem;color:#6d562f;flex:1;min-height:68px;white-space:pre-wrap;overflow-wrap:anywhere}.hint-content pre{font:12px/1.6 monospace;margin:0;white-space:pre-wrap}.hint-actions,.compare-actions,.reflection-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px}.hint-dots{display:flex;gap:6px}.hint-dots i{width:8px;height:8px;background:#dbe2eb;border-radius:50%}.hint-dots i.revealed{background:#db9f3c}.hint-btn{border-color:#e6d5ad;color:#98620b;font-size:.8rem;padding:7px 10px}.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;align-items:center;flex:1;min-height:57px}.compare>div{background:#f3f6fb;border-radius:8px;padding:8px 9px;min-width:0}.compare>div:last-child{background:#e9f8f3}.compare small{font-size:.68rem;color:#64738d;display:block}.compare strong{display:block;font-size:1.5rem;line-height:1.4;color:#40516d}.compare>div:last-child strong{color:#16856e}.compare em{font-size:.75rem;font-style:normal;font-weight:500}.compare-arrow{color:#a1afc5;font-weight:700}.comparison-info{font-size:.73rem;color:#71809a;margin-top:7px}.compare-actions .outline-btn{padding:6px 8px;font-size:.76rem}.compare-actions .text-btn{font-size:.72rem;white-space:normal}.label{display:block;font-size:.78rem;font-weight:650;color:#5a6a85;margin-bottom:5px}.reflection-mini textarea,.journal textarea{resize:vertical;min-height:85px;flex:1;border:1px solid #dbe3f0;border-radius:8px;padding:10px;color:#263552;font-size:.83rem;background:#fcfdff;min-width:0}.reflection-actions{font-size:.72rem;color:#8190a7}.reflection-actions .text-btn{font-size:.75rem}footer{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;color:#7a88a1;padding:16px 0 0}dialog{width:min(720px,calc(100vw - 30px));max-height:90dvh;overflow:auto;border:1px solid #d1dcea;border-radius:16px;padding:0;color:var(--ink);box-shadow:0 20px 70px #17243f44}dialog::backdrop{background:#0c1a38a0}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}.dialog-head h2{font-size:1.2rem}.dialog-head button{font-size:1.8rem;color:#63738f;background:transparent;line-height:1}.dialog-head+div{padding:19px 20px}.dialog-code{display:grid;gap:10px;grid-template-columns:1fr 1fr}.dialog-code pre{white-space:pre-wrap;background:#17243f;color:#ddeaff;padding:12px;border-radius:8px;font-size:.82rem;overflow:auto;min-height:130px}.guide-list{margin:0;padding-left:20px;display:grid;gap:14px}.guide-list code{background:#eef2fa;padding:2px 4px;border-radius:4px;color:#405999}.toast{position:fixed;bottom:22px;right:20px;background:#233558;color:white;border-radius:10px;padding:12px 18px;font-size:.85rem;z-index:9;opacity:0;transform:translateY(6px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.hidden{display:none!important}.records-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}.records-header h1{font-size:2rem;letter-spacing:-.06em}.records-header p{color:#65738c}.record-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.record-panel{padding:18px}.record-panel h2{margin-bottom:11px}.record-panel.full{grid-column:1/-1}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#f3f6fb;border-radius:10px;padding:12px;line-height:1.4}.metric span{display:block;font-size:.78rem;color:#65738c}.metric strong{font-size:1.65rem;color:#4262df}.record-table{width:100%;border-collapse:collapse;font-size:.85rem}.record-table th,.record-table td{border-bottom:1px solid #e3e9f3;text-align:left;padding:10px 7px;vertical-align:top}.record-table th{color:#58708f;font-size:.78rem}.record-table td button{color:#4562df;background:none;text-align:left;padding:0;font-size:inherit;font-weight:650}.table-wrap{overflow-x:auto}.journal{display:grid;gap:10px}.journal textarea{width:100%;height:75px}.journal label{font-size:.85rem;font-weight:650}.rubric-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;border-bottom:1px solid #e3e9f3;padding:12px 0}.rubric-row strong{font-size:.9rem}.rubric-row small{color:var(--muted);display:block}.rubric-row select{padding:6px;border:1px solid #cbd5e4;border-radius:7px;background:#fff;font-size:.83rem}.record-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.record-panel ul{padding-left:20px;margin:10px 0}.notice{padding:12px 13px;background:#f1f4fb;border-radius:8px;color:#526583;font-size:.87rem;margin:10px 0}.criterion{width:100%;border:1px solid #dbe3f0;border-radius:8px;padding:10px;background:#fcfdff;margin-top:9px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}.lesson-mobile{display:none}
+@media(max-width:1180px){.shell{grid-template-columns:220px minmax(0,1fr)}.sidebar{padding:20px 13px}.content{padding:21px 19px}.topbar{padding:0 19px}.lab-grid{gap:12px}.support-grid{gap:10px}.board-wrap{min-height:310px;padding:15px 10px}.controls{gap:6px}.controls button{padding:9px 10px;font-size:.8rem}.speed{margin-left:0}.support-header .subtle{font-size:.69rem}.support-card{padding:12px 10px}.support-header .tile-icon{min-width:30px;width:30px;height:30px}.compare-actions{flex-wrap:wrap}}
+@media(max-width:930px){.support-grid{grid-template-columns:1fr 1fr}.reflection-mini{grid-column:1/-1}.lab-grid{grid-template-columns:1fr}.editor-body{height:290px}.board-wrap{min-height:290px}.board{max-width:405px}.mission-heading h1{font-size:1.7rem}.record-panels{grid-template-columns:1fr}.sidebar{position:sticky}.support-card{padding:14px}}
+@media(max-width:600px){.shell{display:flex;flex-direction:column}.sidebar{position:relative;height:auto;overflow:visible;width:100%;padding:15px 14px 14px;gap:10px}.brand{display:none}.progress-card{padding:9px 12px}.progress-track{margin:6px 0 3px}.progress-bottom{display:none}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.lesson-group{display:contents}.lesson-btn{padding:7px 3px;display:block;text-align:center;line-height:1.2}.lesson-btn .lesson-num{margin:0 auto 5px;width:23px;height:23px;font-size:.72rem}.lesson-text{font-size:.74rem;display:block}.lesson-text small,.lesson-count{display:none}.mission-list{grid-column:1/-1;grid-row:2;display:flex;border:0;padding:0;margin:0;gap:4px}.mission-link{flex:1;font-size:.7rem;padding:6px 4px;gap:2px;justify-content:center;text-align:center}.dot{width:13px}.nav-bottom,.sidebar-foot{display:none}.topbar{height:49px;padding:0 12px}.breadcrumb{font-size:.76rem}.top-btn{padding:5px 9px;font-size:.77rem}.content{padding:15px 11px}.mission-heading{align-items:flex-start;gap:5px;margin-bottom:14px}.mission-heading h1{font-size:1.45rem}.mission-heading p{font-size:.85rem}.next-btn{font-size:.72rem;padding:6px;gap:4px;margin-top:20px}.board-wrap{min-height:230px;margin:0 10px;padding:14px 10px 9px}.board{max-width:340px}.panel-header{padding:13px 12px}.status-bar{margin:10px 10px 0}.controls{padding:12px 10px;gap:6px}.controls button{padding:9px 10px}.editor-shell{margin:0 10px}.support-grid{grid-template-columns:1fr;gap:11px;margin-top:12px}.reflection-mini{grid-column:auto}.support-card{min-height:180px}.record-panels{gap:10px}.records-header{display:block}.records-header h1{font-size:1.6rem}.header-actions{margin-top:10px}.record-panel{padding:12px}.record-table{font-size:.75rem}.metrics{gap:6px}.metric{padding:9px}.metric strong{font-size:1.3rem}.dialog-code{grid-template-columns:1fr}footer{display:block}footer span{display:block;margin-top:4px}}
+@media print{.sidebar,.topbar,.header-actions,.record-buttons,footer,.toast{display:none!important}.shell{display:block}.content{padding:0}.panel{box-shadow:none;break-inside:avoid}.record-panels{display:block}.record-panel{margin-bottom:12px}.record-panel textarea{height:90px}}
+
+/* CODE MAZE LAB learning studio */
+.tutor-strip{margin-top:18px;display:flex;align-items:center;gap:13px;padding:13px 16px;border-color:#d8ddfa;background:linear-gradient(110deg,#fafbff,#f8f1fd)}.tutor-avatar{background:#e9e5ff;color:#6854c5;font-size:1.5rem;font-weight:800;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}.tutor-intro{flex:1;min-width:0}.tutor-intro p{font-size:.83rem;color:#687690}.tutor-strip .outline-btn{color:#6254b5;border-color:#d8cef6}.workspace-tools{display:grid;gap:10px}.workspace-tools button{width:100%;text-align:left;padding:13px 15px}.coach-card{border:1px solid #dddff1;border-radius:12px;padding:15px;background:#f8f8ff;margin-bottom:12px}.coach-card h3{font-size:1.03rem;color:#594bbb;margin-bottom:6px}.coach-card p{color:#40516d}.coach-card code{color:#304f9d;font-size:.88rem;background:#e9effb;padding:2px 4px;border-radius:3px}.coach-hint{padding:11px 13px;background:white;border:1px solid #dfe5f3;border-radius:9px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}.coach-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.studio-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}.studio-panel{padding:18px;display:grid;gap:14px}.studio-panel .panel-title{margin-bottom:3px}.studio-panel h2{font-size:1.13rem}.studio-form{display:grid;gap:9px}.studio-form input,.studio-form select,.student-id,.search-students{border:1px solid #cdd9ec;border-radius:8px;padding:9px 11px;color:#243655;background:#fff;width:100%;min-width:0}.studio-form input:focus,.student-id:focus{outline:2px solid #8e9ef3;outline-offset:1px}.studio-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.studio-board{display:grid;grid-template-columns:repeat(var(--size),minmax(0,1fr));gap:4px;max-width:510px;width:100%;margin:0 auto;background:#edf2fa;border:1px solid #dce5f2;padding:11px;border-radius:12px}.studio-cell{aspect-ratio:1;border:1px solid #cbd8ed;background:#e9eff9;border-radius:6px;position:relative;display:grid;place-items:center;color:#304966;font-weight:800;font-size:clamp(.78rem,2vw,1.25rem);min-width:0}.studio-cell.fixed,.studio-cell.wall{background:#617593;color:#e6edf8;border-color:#475e80;box-shadow:inset 0 3px 0 #8294b0}.studio-cell.fixed{opacity:1!important;cursor:default}.studio-cell.start{background:#f4b8d5;border-color:#ba77a1;color:#7b305f}.studio-cell.gem-cell{background:#e5d4ff;border-color:#a37ade;color:#7c3dcb}.studio-cell.exit-cell{background:#bce9d7;border-color:#7ec7a9;color:#18745c}.palette{display:flex;flex-wrap:wrap;gap:6px}.palette button{display:flex;align-items:center;gap:6px;border:1px solid #d4deed;border-radius:8px;padding:7px 10px;background:#fff;color:#344664;font-size:.86rem}.palette button.selected{border-color:#4968e8;background:#edf0ff;box-shadow:0 0 0 1px #4968e8;font-weight:700}.palette-icon{height:15px;width:15px;display:inline-grid;place-items:center;border-radius:3px}.palette-icon.wall{background:#617593}.palette-icon.floor{background:#dce5f5}.palette-icon.start{background:#f4b8d5;color:#894a6b}.palette-icon.gem-cell{background:#ccb2f9;color:#7541b7}.palette-icon.exit-cell{background:#bce9d7;color:#18745c}.studio-status{border-radius:10px;background:#f2f5fb;border:1px solid #dde6f6;padding:12px;font-size:.89rem;color:#465b7e}.studio-status.good{background:#e7f8f0;border-color:#b4e2cf;color:#16725b}.studio-status.bad{background:#fff1f2;border-color:#f5ccd4;color:#ad3759}.studio-actions{display:flex;flex-wrap:wrap;gap:8px}.studio-actions button{font-size:.84rem}.maze-card{border:1px solid #d9e2f0;border-radius:12px;padding:13px;background:#fff;display:grid;gap:8px}.maze-card-title{display:flex;align-items:center;justify-content:space-between;gap:5px}.maze-card h3{font-size:1rem}.maze-card p{color:#697892;font-size:.79rem}.maze-card-actions{display:flex;flex-wrap:wrap;gap:7px}.maze-card-actions button{padding:7px 10px;font-size:.78rem}.mini-map{display:grid;grid-template-columns:repeat(var(--size),1fr);width:90px;flex:none;gap:1px}.mini-map i{aspect-ratio:1;background:#e0e7f5;border-radius:1px}.mini-map i.wall{background:#617593}.mini-map i.start{background:#f4b8d5}.mini-map i.gem-cell{background:#b07ce9}.mini-map i.exit-cell{background:#7ec7a9}.empty-state{padding:22px 13px;border:1px dashed #cfd9e9;border-radius:12px;font-size:.89rem;color:#657590;background:#f8faff;text-align:center}.report-hero{background:linear-gradient(120deg,#e6ecff,#fff0f7);border:1px solid #dce0f2;border-radius:15px;padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.report-hero h2{font-size:1.4rem}.report-hero p{font-size:.9rem;color:#536483}.report-ring{width:78px;height:78px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:conic-gradient(#4968e8 var(--pct),#d6ddef 0)}.report-ring span{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff;font-size:.95rem;font-weight:800;color:#4262df}.lesson-meter{display:grid;grid-template-columns:100px minmax(0,1fr) 48px;align-items:center;gap:10px;margin:13px 0}.lesson-meter strong{font-size:.86rem}.meter-track{background:#e9edf5;height:12px;border-radius:8px;overflow:hidden}.meter-track i{display:block;height:100%;border-radius:8px;background:#4968e8}.lesson-meter span{font-size:.85rem;color:#65738c;text-align:right}.chart-bars{display:flex;align-items:flex-end;gap:7px;min-height:165px;padding:12px 6px 0;border-bottom:1px solid #dce3ef}.chart-col{flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;min-width:0;gap:4px}.chart-col i{display:block;width:100%;max-width:36px;border-radius:5px 5px 0 0;background:#8f9df1}.chart-col i.fail{background:#eaa1b6}.chart-col b{font-size:.75rem;color:#425479}.chart-col small{font-size:.7rem;color:#67758c;white-space:nowrap}.code-bars{display:grid;gap:13px}.code-bar-row{display:grid;gap:4px}.code-bar-row h3{font-size:.86rem}.bar-pair{display:grid;grid-template-columns:46px 1fr 40px;gap:5px;align-items:center;font-size:.76rem;color:#687791}.bar-pair i{height:10px;display:block;border-radius:5px;background:#b3c2ed}.bar-pair.after i{background:#61b7a5}.studentid-row{display:flex;gap:8px;align-items:center}.studentid-row input{flex:1}.file-drop{border:1px dashed #94a9e8;background:#f0f4ff;border-radius:13px;padding:16px;text-align:center;display:grid;gap:9px;justify-items:center;color:#52648c}.file-drop input{max-width:100%;font-size:.86rem}.filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;flex-wrap:wrap}.filter-row input{max-width:230px}.student-progress{display:flex;align-items:center;gap:7px;min-width:110px}.student-progress .meter-track{flex:1;max-width:70px;min-width:30px;height:7px}.delete-btn{color:#b23d61!important}.student-alert{display:inline-block;font-size:.77rem;background:#fff0dc;color:#9a600a;border-radius:6px;padding:3px 6px}.student-ok{display:inline-block;font-size:.77rem;background:#e2f5eb;color:#197559;border-radius:6px;padding:3px 6px}.heatmap{display:grid;gap:5px;grid-template-columns:minmax(85px,1.5fr) repeat(12,minmax(20px,1fr));min-width:440px;align-items:center}.heatmap .heat-cell{display:grid;place-items:center;padding:5px 0;border-radius:5px;font-size:.75rem;min-height:27px;color:#5d6b84;background:#f0f3fa}.heatmap .heat-cell.done{background:#c0e9d8;color:#187457}.heatmap .heat-cell.try{background:#ffe6c3;color:#9e5d12}.heatmap .heat-code{font-size:.82rem;color:#314768;overflow:hidden;text-overflow:ellipsis}.heatmap .heat-head{font-size:.7rem;color:#667890;text-align:center}.top-btn#openTools{display:none}.sidebar{gap:11px}.sidebar .nav-bottom{padding:8px 9px}.sidebar .progress-card{margin-bottom:3px}.sidebar nav{gap:5px}.sidebar .lesson-btn{padding:9px}.sidebar .brand{padding-bottom:5px}.mini-sub{font-size:.78rem;color:#657791}.danger-light{border-color:#e8c7d4!important;color:#b23d61!important}.record-panel .notice:last-child{margin-bottom:0}
+@media(max-width:930px){.studio-grid{grid-template-columns:1fr}.studio-board{max-width:440px}}@media(max-width:600px){.top-btn#openTools{display:block}.top-actions{gap:5px}.top-btn{font-size:.73rem;padding:5px 6px}.sidebar{gap:7px}.tutor-strip{margin-top:12px;padding:11px;gap:8px}.tutor-intro p{font-size:.75rem}.tutor-intro h2{font-size:.94rem}.tutor-strip .outline-btn{padding:8px;font-size:.75rem}.tutor-avatar{width:34px;height:34px}.report-hero{padding:13px}.report-hero h2{font-size:1.1rem}.studio-panel{padding:12px}.studio-board{gap:3px;padding:7px}.studio-options{grid-template-columns:1fr 1fr}.studio-cell{border-radius:4px}.palette button{font-size:.78rem;padding:6px 7px}.report-ring{width:63px;height:63px}.report-ring span{width:50px;height:50px;font-size:.8rem}.lesson-meter{grid-template-columns:83px 1fr 38px}}
+@media print{.tutor-strip,.file-drop,.studio-actions,.studentid-row,.filter-row,.delete-btn{display:none!important}}
+.studio-board{max-width:430px}.nav-bottom.current-view{background:#303f60;border-radius:8px;color:#fff;font-weight:700}.nav-bottom.current-view .navicon{color:#f4adcf}
+
+</style>
+
+<style id="cml-touch-feel">
+/* ── 만졌을 때의 느낌(Apple 스타일) · 추가한 부분 ──────────────────────
+   1) 손가락이 닿는 순간(pointerdown) 반응하고, 떼면 스프링처럼 튕김 없이 부드럽게 돌아온다.
+   2) 버튼은 살짝 작아지고, 목록 줄은 배경이 밝아지고, 글자 버튼은 흐려진다.
+   3) 팝업은 살짝 커지며 나타나고, 닫힐 때는 같은 길로 사라진다.
+   4) '동작 줄이기' 설정이면 크기 변화 없이 밝기·투명도로만 알려 준다.
+   이 스타일(cml-touch-feel)과 아래 스크립트(cml-touch-feel-js)를 지우면 원래대로 돌아간다. */
+:root{--cml-spring:cubic-bezier(.22,1,.36,1);--cml-press:cubic-bezier(.2,0,.2,1)}
+
+/* 터치 기기 기본 정리: 회색 번쩍임·두 번 탭 확대·길게 눌러 글자 선택 막기 */
+button,select,.studio-cell{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  transition:transform .45s var(--cml-spring),box-shadow .3s var(--cml-spring),background-color .25s ease-out,border-color .25s ease-out,color .25s ease-out,filter .25s ease-out,opacity .25s ease-out}
+
+/* 손가락으로 쓰는 기기에서는 마우스용 호버가 눌린 뒤에도 남지 않게 */
+@media (hover:none){
+  button:hover:not(:disabled){filter:none}
+  .lesson-btn:not(.active):hover{background:transparent}
+  .mission-link:not(.selected):hover{background:transparent}
+}
+
+/* 원래의 1px 내려가기는 눌림 표시(.is-pressed)로 대신한다 */
+button:active:not(:disabled):not(.is-pressed){transform:none}
+
+/* 눌린 순간: 닿은 그 프레임에 바로(들어갈 때는 빠르게, 돌아올 때는 위의 스프링으로) */
+button.is-pressed:not(:disabled),button:focus-visible:active:not(:disabled){
+  transform:scale(.97);
+  transition:transform .1s var(--cml-press),box-shadow .1s var(--cml-press),background-color 0s,border-color 0s,color 0s,filter 0s,opacity 0s}
+.cmd.is-pressed:not(:disabled){transform:scale(.94)}
+.studio-cell.is-pressed:not(:disabled){transform:scale(.9);filter:brightness(.95)}
+.primary-btn.is-pressed:not(:disabled){box-shadow:0 0 0 #304bb9;filter:brightness(.94)}
+.outline-btn.is-pressed:not(:disabled),.secondary-btn.is-pressed:not(:disabled),.top-btn.is-pressed:not(:disabled){background-color:#eef2fa}
+
+/* 목록 줄은 크기 대신 배경으로 */
+.lesson-btn.is-pressed:not(:disabled),.mission-link.is-pressed:not(:disabled),.nav-bottom.is-pressed:not(:disabled){transform:none}
+.lesson-btn.is-pressed:not(.active){background:#303f60}
+.mission-link.is-pressed:not(.selected){background:#304369}
+.nav-bottom.is-pressed:not(.current-view){background:#303f60;border-radius:8px}
+
+/* 글자 버튼·닫기·삭제는 흐려지기 */
+.text-btn.is-pressed:not(:disabled),.dialog-head button.is-pressed:not(:disabled),.delete-btn.is-pressed:not(:disabled){transform:none;opacity:.45}
+
+/* 팝업: 나타날 때와 같은 길로 사라진다 */
+@keyframes cml-dialog-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes cml-dialog-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes cml-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes cml-fade-out{from{opacity:1}to{opacity:0}}
+dialog[open]{animation:cml-dialog-in .38s var(--cml-spring)}
+dialog[open]::backdrop{animation:cml-fade-in .28s ease-out}
+dialog.is-closing{animation:cml-dialog-out .2s cubic-bezier(.4,0,1,1) forwards}
+dialog.is-closing::backdrop{animation:cml-fade-out .2s ease-in forwards}
+
+/* 알림: 아래에서 올라와 같은 길로 내려간다 */
+.toast{transform:translateY(10px) scale(.98);transition:opacity .22s ease-out,transform .42s var(--cml-spring)}
+.toast.show{transform:none}
+
+/* 동작 줄이기: 움직임 대신 밝기·투명도로 */
+@media (prefers-reduced-motion:reduce){
+  button.is-pressed:not(:disabled),button:focus-visible:active:not(:disabled),.cmd.is-pressed:not(:disabled),.studio-cell.is-pressed:not(:disabled){transform:none}
+  button.is-pressed:not(:disabled):not(.text-btn):not(.lesson-btn):not(.mission-link):not(.nav-bottom):not(.delete-btn){filter:brightness(.9)}
+  dialog[open]{animation:cml-fade-in .2s ease-out}
+  dialog.is-closing{animation:cml-fade-out .16s ease-in forwards}
+  .toast,.toast.show{transform:none}
+}
+</style>
+<style id="cml-bot-glide">
+/* 로봇 루미가 칸 사이를 스프링처럼 미끄러지게 · 추가한 부분(움직임은 아래 cml-bot-glide-js 가 맡는다) */
+#board .bot{transition:none}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#" id="home"><span class="brandmark"><b>⌘</b></span><span>CODE MAZE<span class="brand-lab">LAB</span><small>함수로 미로 탈출!</small></span></a>
+  <div class="progress-card"><div class="progress-top"><span>나의 학습 진행률</span><strong id="progressText">0 / 12</strong></div><div class="progress-track"><i id="progressBar"></i></div><span class="progress-bottom" id="progressBottom">첫 번째 미션을 시작해요!</span></div>
+  <nav id="lessonNav" aria-label="차시 및 미션 선택"></nav>
+  <button class="nav-bottom" id="navRecords"><span class="navicon">▤</span> 나의 워크북</button>
+  <button class="nav-bottom" id="navBuilder"><span class="navicon">◇</span> 미로 제작소</button>
+  <button class="nav-bottom" id="navGrowth"><span class="navicon">▧</span> 성장 리포트</button>
+  <button class="nav-bottom" id="navTeacher"><span class="navicon">▦</span> 교사용 대시보드</button>
+  <div class="sidebar-foot"><span class="live-dot"></span> 내 기기에 학습 기록 저장</div>
+</aside>
+<main class="workspace">
+<header class="topbar"><div class="mobile-brand">⌘ CODE MAZE LAB</div><div id="breadcrumb" class="breadcrumb">학습실 / 1차시</div><div class="top-actions"><button class="top-btn" id="openGuide">? 사용법</button><button class="top-btn" id="openRecords">▤ 기록</button><button class="top-btn" id="openTools">☰ 도구</button></div></header>
+<div class="content" id="labView">
+<div class="mission-heading"><div><span class="eyebrow" id="lessonLabel">1차시 · 순차</span><h1 id="missionTitle">첫 번째 보석</h1><p id="missionTask"></p></div><button class="outline-btn next-btn" id="nextMission">다음 미션 <span>›</span></button></div>
+<div class="lab-grid">
+<section class="panel game-panel" aria-label="미로 시뮬레이터">
+<div class="panel-header"><div class="panel-title"><span class="tile-icon blue">⌘</span><div><h2>미로 실습실</h2><span class="subtle">코드를 따라 움직이는 로봇, 루미</span></div></div><span class="gem-pill"><span class="mini-gem"></span> <strong id="gemCounter">0 / 1</strong></span></div>
+<div class="board-wrap" id="boardWrap"><div class="board" id="board" aria-label="미로 지도"></div><div class="board-foot"><span><i class="legend robot-legend">▸</i> 루미</span><span><i class="legend gem-legend"></i> 보석</span><span><i class="legend exit-legend">↧</i> 출구</span><span><i class="legend wall-legend"></i> 벽</span></div></div>
+<div class="status-bar" id="statusBar" role="status" aria-live="polite"><span class="status-icon" id="statusIcon">◎</span><div><strong id="statusTitle">실행 준비 완료</strong><p id="statusDetail">코드를 작성하고 실행을 눌러 보세요.</p></div></div>
+<div class="controls"><button class="primary-btn" id="run">▶ 코드 실행</button><button class="secondary-btn" id="step">▷ 한 단계</button><button class="secondary-btn icon-btn" id="reset" title="미로 초기화">↻ 초기화</button><label class="speed">속도 <select id="speed"><option value="450">보통</option><option value="180">빠르게</option><option value="850">천천히</option></select></label></div>
+</section>
+<section class="panel editor-panel">
+<div class="panel-header"><div class="panel-title"><span class="tile-icon pink">{ }</span><div><h2>코드 편집기</h2><span class="subtle">Swift 스타일 학습 문법</span></div></div><button class="text-btn" id="restore">초기 코드</button></div>
+<div class="editor-shell"><div class="editor-toolbar"><span class="dots"><i></i><i></i><i></i></span><span>mission.swift</span><span id="lineFocus">준비</span></div><div class="editor-body"><div class="gutter" id="gutter" aria-hidden="true"></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" id="code" aria-label="코드를 작성하는 편집기"></textarea></div><div class="editor-foot"><span><strong id="loc">0</strong> 줄 · 빈 줄/주석 제외</span><span id="savedLabel">자동 저장</span></div></div>
+<div class="commands-head"><h3>명령어 도구상자</h3><span>눌러서 코드에 삽입</span></div><div id="commands" class="commands"></div>
+</section>
+</div>
+<section class="panel tutor-strip" id="tutorStrip"><div class="tutor-avatar">✳</div><div class="tutor-intro"><h2>루미 코딩 코치</h2><p id="coachSummary">현재 코드를 분석해 오류를 해결할 생각의 방향을 제시해요.</p></div><button class="outline-btn" id="coachOpen">코드 진단</button></section>
+<div class="support-grid">
+<section class="panel support-card"><div class="support-header"><span class="tile-icon amber">✦</span><div><h2>단계별 힌트</h2><span class="subtle">스스로 생각하고 한 단계씩 확인해요.</span></div></div><div class="hint-content" id="hintContent"><p>어디에서 막혔나요? 먼저 예상한 결과와 실제 결과를 비교해 보세요.</p></div><div class="hint-actions"><div class="hint-dots" id="hintDots"></div><button class="outline-btn hint-btn" id="hintButton">힌트 1 보기</button></div></section>
+<section class="panel support-card"><div class="support-header"><span class="tile-icon teal">≋</span><div><h2>코드 개선 연구소</h2><span class="subtle">정확성 · 효율성 · 가독성</span></div></div><div class="compare"><div><small>개선 전 (저장한 기준)</small><strong id="beforeLines">—<em> 줄</em></strong></div><span class="compare-arrow">⇄</span><div><small>현재 코드</small><strong id="currentLines">0<em> 줄</em></strong></div></div><div class="comparison-info" id="comparisonInfo">첫 번째 해결 코드를 기준으로 저장하세요.</div><div class="compare-actions"><button id="baseline" class="outline-btn">비교 기준 저장</button><button id="compareOpen" class="text-btn">코드 나란히 보기</button></div></section>
+<section class="panel support-card reflection-mini"><div class="support-header"><span class="tile-icon violet">✎</span><div><h2>오늘의 배움 기록</h2><span class="subtle">막힌 지점과 해결 방법을 남겨요.</span></div></div><label class="label" for="reflection">오늘의 발견 / 디버깅</label><textarea id="reflection" placeholder="예: 조건이 참일 때만 보석을 모아야 한다는 것을 알았다."></textarea><div class="reflection-actions"><span id="reflectionSaved">기기에 자동 저장</span><button class="text-btn" id="workbook">워크북 열기</button></div></section>
+</div>
+<footer>CODE MAZE LAB 2.0 · 오프라인 독립 실행판 <span>실제 Swift 컴파일러가 아닌 제한된 학습용 실행 환경입니다.</span></footer>
+</div>
+<div class="content hidden" id="recordsView"></div>
+</main>
+</div>
+<dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="closeModal" aria-label="닫기">×</button></div><div id="modalBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(root){
+const lessons=[
+{title:'명령의 순서',en:'COMMANDS',desc:'한 줄씩 명령하고, 실행 순서를 관찰해요.', color:'#4975ff'},
+{title:'함수 만들기',en:'FUNCTIONS',desc:'반복되는 동작에 이름을 붙여요.',color:'#cf5b9f'},
+{title:'반복과 조건',en:'LOOPS & IF',desc:'반복되는 일은 묶고, 상황에 따라 행동해요.',color:'#0e9b81'},
+{title:'미로 탈출 챌린지',en:'FINAL CHALLENGE',desc:'함수·반복·조건을 조합하고 코드를 개선해요.',color:'#e29435'}
+];
+const levels=[
+{lesson:0,name:'첫 번째 보석',map:['#######','#S.G.E#','#######'],task:'보석 1개를 모으고 초록색 출구에 도착하세요.',starter:'// 앞으로 이동하기\nmoveForward()\n',hints:['보석까지 몇 칸 움직여야 할까요?','moveForward() 두 번 뒤에 collectGem()을 호출하세요.','moveForward()\nmoveForward()\ncollectGem()'],solution:'moveForward()\nmoveForward()\ncollectGem()\nmoveForward()\nmoveForward()'},
+{lesson:0,name:'코너 돌아가기',map:['######','#E.G##','###.##','#S..##','######'],task:'왼쪽 회전으로 길의 방향을 바꾸고 보석을 수집하세요.',starter:'// 이동 후 왼쪽으로 회전하기\nmoveForward()\n',hints:['로봇의 방향은 동쪽이에요. 북쪽으로 가려면?','두 칸 전진한 뒤 turnLeft()를 쓰세요.','moveForward()\nmoveForward()\nturnLeft()'],solution:'moveForward()\nmoveForward()\nturnLeft()\nmoveForward()\nmoveForward()\ncollectGem()\nturnLeft()\nmoveForward()\nmoveForward()'},
+{lesson:0,name:'두 개의 보석',map:['########','#S.G...#','######G#','######E#','########'],task:'보석을 모두 모으고 출구까지 가세요. 되풀이되는 명령을 찾아 기록하세요.',starter:'// 반복되는 명령에 주목해 보세요.\n',hints:['보석은 모두 두 개예요.','동쪽 끝에서 오른쪽으로 꺾어야 해요. 왼쪽 회전 세 번은 오른쪽 회전과 같아요.','turnLeft()\nturnLeft()\nturnLeft()'],solution:'moveForward()\nmoveForward()\ncollectGem()\nmoveForward()\nmoveForward()\nmoveForward()\nturnLeft()\nturnLeft()\nturnLeft()\nmoveForward()\ncollectGem()\nmoveForward()'},
+{lesson:1,name:'오른쪽 회전 함수',map:['######','#S...#','####G#','####E#','######'],task:'turnLeft() 세 번을 turnRight() 함수로 정의하고 호출하세요.',starter:'func turnRight() {\n    // 여기에 명령 세 줄\n}\n\nmoveForward()\n',requires:['function'],hints:['왼쪽으로 세 번 회전하면 오른쪽을 보게 돼요.','함수는 정의만 하면 실행되지 않아요. turnRight()를 필요한 곳에서 호출하세요.','func turnRight() {\n    turnLeft()\n    turnLeft()\n    turnLeft()\n}'],solution:'func turnRight() { turnLeft(); turnLeft(); turnLeft() }\nmoveForward()\nmoveForward()\nmoveForward()\nturnRight()\nmoveForward()\ncollectGem()\nmoveForward()'},
+{lesson:1,name:'보석 수집 함수',map:['########','#SG.G.E#','########'],task:'앞으로 이동하고 보석을 줍는 동작에 이름을 붙여 다시 사용하세요.',starter:'func stepAndCollect() {\n    // 이동하고 보석 줍기\n}\n\n',requires:['function'],hints:['두 보석에 공통으로 필요한 명령을 찾아보세요.','stepAndCollect()에 moveForward()와 collectGem()을 넣으세요.','func stepAndCollect() {\n    moveForward()\n    collectGem()\n}'],solution:'func stepAndCollect() { moveForward(); collectGem() }\nstepAndCollect()\nmoveForward()\nstepAndCollect()\nmoveForward()\nmoveForward()'},
+{lesson:1,name:'지그재그 코스',map:['########','#S..####','###G...#','######G#','######E#','########'],task:'같은 방향 전환을 함수로 묶어 보석 두 개를 수집하세요.',starter:'func turnRight() {\n    // 오른쪽 회전 만들기\n}\n\n',requires:['function'],hints:['오른쪽으로 꺾이는 지점이 여러 곳 있어요.','turnRight()를 정의한 뒤 두 번 이상 호출해보세요.','func turnRight() {\n    turnLeft()\n    turnLeft()\n    turnLeft()\n}'],solution:'func turnRight() { turnLeft(); turnLeft(); turnLeft() }\nmoveForward()\nmoveForward()\nturnRight()\nmoveForward()\ncollectGem()\nturnLeft()\nmoveForward()\nmoveForward()\nmoveForward()\nturnRight()\nmoveForward()\ncollectGem()\nmoveForward()'},
+{lesson:2,name:'반복되는 발걸음',map:['#########','#SGGGGGE#','#########'],task:'for 반복문으로 보석 5개를 모은 다음 출구에 도착하세요.',starter:'for _ in 1...5 {\n    // 반복할 동작\n}\n',requires:['loop'],hints:['이동 후 보석을 줍는 일을 몇 번 하나요?','for _ in 1...5 블록 안에 이동과 수집을 적어요.','for _ in 1...5 {\n    moveForward()\n    collectGem()\n}'],solution:'for _ in 1...5 { moveForward(); collectGem() }\nmoveForward()'},
+{lesson:2,name:'있을 때만 줍기',map:['#########','#S.G.G.E#','#########'],task:'if isOnGem 조건을 사용해 보석이 있을 때만 줍고 출구로 가세요.',starter:'for _ in 1...6 {\n    moveForward()\n    if isOnGem {\n        // 보석 수집\n    }\n}',requires:['loop','if'],hints:['매 칸에 보석이 있는 것은 아니에요.','이동한 뒤 isOnGem을 검사하세요.','if isOnGem {\n    collectGem()\n}'],solution:'for _ in 1...6 { moveForward(); if isOnGem { collectGem() } }'},
+{lesson:2,name:'버그 탐정',map:['########','#S.G#E##','###.G.##','########'],task:'벽 앞에서 방향을 바꾸고 빈 칸에서는 보석을 줍지 않도록 코드를 고치세요.',starter:'func turnRight() {\n    turnLeft()\n    turnLeft()\n    turnLeft()\n}\nfor _ in 1...2 {\n    moveForward()\n}\nif isBlocked {\n    moveForward() // 버그!\n}\ncollectGem()\n',requires:['if','function'],hints:['isBlocked가 참인데 앞으로 가면 어떻게 될까요?','보석을 주운 뒤 벽에 막혀 있을 때 turnRight()를 호출해 보세요.','if isBlocked {\n    turnRight()\n}'],solution:'func turnRight() { turnLeft(); turnLeft(); turnLeft() }\nfor _ in 1...2 { moveForward() }\nif isOnGem { collectGem() }\nif isBlocked { turnRight() }\nmoveForward()\nturnLeft()\nmoveForward()\nif isOnGem { collectGem() }\nmoveForward()\nturnLeft()\nmoveForward()'},
+{lesson:3,name:'수집 루틴',map:['#########','#S.G.G.E#','#########'],task:'함수 안에 조건문을 넣고, 반복문으로 함수를 호출하세요.',starter:'func scanAndMove() {\n    // 이동하고 보석이 있는지 확인\n}\n\nfor _ in 1...6 {\n    // 함수 호출\n}',requires:['function','loop','if','ifFunction'],hints:['이동하고 보석을 확인하는 하나의 함수를 만들어요.','scanAndMove()를 반복문에서 6번 호출해요.','func scanAndMove() {\n    moveForward()\n    if isOnGem { collectGem() }\n}'],solution:'func scanAndMove() { moveForward(); if isOnGem { collectGem() } }\nfor _ in 1...6 { scanAndMove() }'},
+{lesson:3,name:'코드 개선 연구소',map:['#########','#SG.G.GE#','#########'],task:'먼저 명령으로 해결하고 비교 기준을 저장한 뒤, 함수와 반복문·조건문을 활용해 가독성을 개선하세요.',starter:'moveForward()\ncollectGem()\nmoveForward()\nmoveForward()\ncollectGem()\nmoveForward()\nmoveForward()\ncollectGem()\nmoveForward()\n',hints:['첫 코드를 실행한 뒤 비교 기준 저장을 눌러 보세요.','이동과 조건 확인을 하나의 함수로 만들 수 있어요.','func scanAndMove() {\n    moveForward()\n    if isOnGem { collectGem() }\n}'],solution:'func scanAndMove() { moveForward(); if isOnGem { collectGem() } }\nfor _ in 1...6 { scanAndMove() }'},
+{lesson:3,name:'최종 미로 탈출',map:['########','#S.G...#','######G#','#E.G...#','########'],task:'함수 안에 for와 if를 넣어 이동과 수집을 묶고, 보석 3개를 모아 최종 출구에 도착하세요.',starter:'func turnRight() {\n    turnLeft()\n    turnLeft()\n    turnLeft()\n}\n\n// 이동·보석 수집을 묶는 함수 만들기\n',requires:['function','loop','if','ifFunction','loopFunction'],hints:['동쪽으로 다섯 칸, 남쪽으로 두 칸, 서쪽으로 다섯 칸을 이동해요.','한 칸 이동 후 보석을 확인하는 함수와 오른쪽 회전 함수를 활용하세요.','func travelFive() {\n    for _ in 1...5 {\n        moveForward()\n        if isOnGem { collectGem() }\n    }\n}'],solution:'func turnRight() { turnLeft(); turnLeft(); turnLeft() }\nfunc travelFive() { for _ in 1...5 { moveForward(); if isOnGem { collectGem() } } }\ntravelFive()\nturnRight()\nfor _ in 1...2 { moveForward(); if isOnGem { collectGem() } }\nturnRight()\ntravelFive()'}
+];
+const directions=[[0,-1],[1,0],[0,1],[-1,0]];
+function tokenize(src){
+ let out=[],i=0,line=1;
+ while(i<src.length){let c=src[i];if(c==='\n'){line++;i++;continue}if(/\s/.test(c)){i++;continue}if(src.slice(i,i+2)==='//'){while(i<src.length&&src[i]!=='\n')i++;continue}
+ let m=src.slice(i).match(/^(\.\.\.|[A-Za-z_][A-Za-z_0-9]*|\d+|[(){}!;])/);
+ if(!m)throw Error(line+'행: 알 수 없는 기호 '+c);out.push({v:m[0],line});i+=m[0].length;if(out.length>2000)throw Error('코드가 너무 길어요.');
+ }return out;
+}
+function parse(src){
+ const ts=tokenize(src);let i=0,depth=0;const peek=()=>ts[i]?.v;const current=()=>ts[i]?.line||ts.at(-1)?.line||1;
+ const take=(v)=>{const t=ts[i];if(!t||(v&&t.v!==v))throw Error(current()+'행: '+(v||'명령')+'이(가) 필요해요.');i++;return t};
+ const ident=()=>{const t=take();if(!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(t.v))throw Error(t.line+'행: 이름을 입력하세요.');return t.v};
+ function block(nested=false){if(++depth>30)throw Error('블록을 너무 많이 중첩했어요.');let a=[];
+ while(i<ts.length&&peek()!=='}'){const {v,line}=take();if(v===';')continue;
+ if(v==='func'){if(nested)throw Error(line+'행: 함수는 바깥에서 정의하세요.');let name=ident();take('(');take(')');take('{');a.push({type:'func',name,body:block(true),line});take('}')}
+ else if(v==='for'){ident();take('in');let start=Number(take().v);take('...');let end=Number(take().v);if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||end>100||end<start)throw Error(line+'행: 0~100 사이의 올바른 반복 범위를 입력하세요.');take('{');a.push({type:'loop',start,end,body:block(true),line});take('}')}
+ else if(v==='if'){let not=peek()==='!';if(not)take('!');let cond=ident();if(!['isOnGem','isBlocked','isBlockedLeft','isBlockedRight'].includes(cond))throw Error(line+'행: 지원하는 조건을 사용하세요.');take('{');let body=block(true);take('}');let other=[];if(peek()==='else'){take('else');take('{');other=block(true);take('}')}a.push({type:'if',cond,not,body,other,line})}
+ else {if(!/^[A-Za-z_][A-Za-z_0-9]*$/.test(v))throw Error(line+'행: 명령 이름이 필요해요.');take('(');take(')');a.push({type:'call',name:v,line})}}
+ depth--;return a}
+ const nodes=block();if(i!==ts.length)throw Error(current()+'행: 짝이 맞지 않는 중괄호가 있어요.');return nodes
+}
+function initial(level){let pos,exit, gems=[];level.map.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='S')pos={x,y};if(c==='E')exit={x,y};if(c==='G')gems.push(x+','+y)}));return {...pos,dir:1,gems,exit,total:gems.length}}
+function evaluate(src,level){
+ const st=initial(level),trace=[],used=new Set(),funcs=new Map();let steps=0,error=null,errLine=null;
+ const snapshot=(line,comment)=>trace.push({x:st.x,y:st.y,dir:st.dir,gems:[...st.gems],line,comment});
+ const builtins=['moveForward','turnLeft','collectGem'];let budget=0,actions=0;
+ function wall(dir){let [dx,dy]=directions[(dir+4)%4];return !level.map[st.y+dy]||!level.map[st.y+dy][st.x+dx]||level.map[st.y+dy][st.x+dx]==='#'}
+ function fault(line,msg){errLine=line;throw Error(line+'행: '+msg)}
+ try{let nodes=parse(src);for(const n of nodes.filter(n=>n.type==='func')){if(funcs.has(n.name)||builtins.includes(n.name))fault(n.line,'이미 있는 함수 이름이에요.');funcs.set(n.name,n.body)}
+ function exec(list,stack=0){for(const n of list){if(++budget>600||stack>20)fault(n.line,'실행 횟수가 너무 많아요. 반복 범위나 함수 호출을 확인하세요.');
+ if(n.type==='func')continue;
+ if(n.type==='loop'){used.add('loop');if(stack)used.add('loopFunction');for(let j=n.start;j<=n.end;j++)exec(n.body,stack);continue}
+ if(n.type==='if'){used.add('if');if(stack)used.add('ifFunction');let yes=n.cond==='isOnGem'?st.gems.includes(st.x+','+st.y):wall(st.dir+(n.cond==='isBlockedLeft'?-1:n.cond==='isBlockedRight'?1:0));if(n.not)yes=!yes;snapshot(n.line,'조건 '+n.cond+' → '+(yes?'참':'거짓'));exec(yes?n.body:n.other,stack);continue}
+ if(funcs.has(n.name)){used.add('function');exec(funcs.get(n.name),stack+1);continue}
+ if(!builtins.includes(n.name))fault(n.line,'정의되지 않은 명령 또는 함수 '+n.name+'()');
+ if(n.name==='moveForward'){if(wall(st.dir))fault(n.line,'앞에 벽이 있어요. 방향을 확인하세요.');let [dx,dy]=directions[st.dir];st.x+=dx;st.y+=dy}
+ if(n.name==='turnLeft')st.dir=(st.dir+3)%4;
+ if(n.name==='collectGem'){let key=st.x+','+st.y;if(!st.gems.includes(key))fault(n.line,'이 칸에 보석이 없어요. isOnGem으로 확인해 보세요.');st.gems=st.gems.filter(x=>x!==key)}
+ actions++;snapshot(n.line,n.name+'() 실행')
+ }}
+ exec(nodes)
+ }catch(e){error=e.message;errLine=errLine||Number(error.match(/^([0-9]+)행/)?.[1])||null}
+ const missing=(level.requires||[]).filter(k=>!used.has(k));const arrived=st.x===st.exit.x&&st.y===st.exit.y&&st.gems.length===0;
+ return {trace,error,errLine,missing,arrived,used:[...used],success:!error&&arrived&&missing.length===0,actions,lines:src.split('\n').filter(l=>l.split('//')[0].trim()).length}
+}
+root.Maze={lessons,levels,initial,evaluate};
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script>
+<script>
+'use strict';
+const {lessons,levels,initial,evaluate}=Maze;
+const $=id=>document.getElementById(id);
+const KEY='code-maze-lab-v1';
+let data;try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{data={}}
+data ||= {}; data.missions ||= {}; data.journal ||= {}; data.rubric ||= {}; data.peer ||= {}; data.customMazes ||= []; data.customRecords ||= {}; data.classroom ||= {}; let customActive=null; let index=Number.isInteger(data.index)&&levels[data.index]?data.index:0;
+let level=levels[index], state=initial(level), traceResult=null, cursor=0, timer=null, running=false, finished=false, visited=new Set(), activeLine=null, view='lab';
+const missingText={function:'함수 정의와 호출',loop:'for 반복문',if:'if 조건문',ifFunction:'함수 내부의 if 조건문',loopFunction:'함수 내부의 for 반복문'};
+const freshRecord=(code)=>({attempts:0,hint:0,completed:false,code,reflection:'',history:[]});
+const getRecord=(i=index)=>i===-1?(data.customRecords[customActive.id] ||= freshRecord(level.starter)):(data.missions[i] ||= freshRecord(levels[i].starter));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));$('savedLabel').textContent='자동 저장';$('reflectionSaved').textContent='기기에 자동 저장'}catch{$('savedLabel').textContent='저장 불가';$('reflectionSaved').textContent='저장 불가 — 기록을 내보내세요'}}
+function loc(code){return code.split('\n').filter(l=>l.split('//')[0].trim()).length}
+function el(tag,cls,text){let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+function status(title,detail='',tone=''){const box=$('statusBar');box.className='status-bar '+tone;$('statusTitle').textContent=title;$('statusDetail').textContent=detail;$('statusIcon').textContent=tone==='good'?'✓':tone==='bad'?'!':'◎'}
+function renderNav(){for(const [id,v] of [['navRecords','records'],['navTeacher','teacher'],['navBuilder','builder'],['navGrowth','growth']]){const b=$(id);b?.classList.toggle('current-view',view===v);if(view===v)b?.setAttribute('aria-current','page');else b?.removeAttribute('aria-current')}const nav=$('lessonNav');nav.replaceChildren();let completed=levels.filter((_,i)=>getRecord(i).completed).length;$('progressText').textContent=completed+' / '+levels.length;$('progressBar').style.width=100*completed/levels.length+'%';$('progressBottom').textContent=completed===12?'모든 미션 완료!':completed?'한 걸음씩 성장하고 있어요.':'첫 번째 미션을 시작해요!';
+ lessons.forEach((ls,li)=>{let group=el('div','lesson-group');let btn=el('button','lesson-btn'+(index>=0&&level.lesson===li&&view==='lab'?' active':''));btn.setAttribute('aria-expanded',String(index>=0&&level.lesson===li&&view==='lab'));let num=el('span','lesson-num',li+1);let tx=el('span','lesson-text',ls.title);tx.append(el('small','',ls.en));let count=levels.filter((l,i)=>l.lesson===li&&getRecord(i).completed).length;btn.append(num,tx,el('span','lesson-count',count+'/3'));btn.onclick=()=>showMission(levels.findIndex(l=>l.lesson===li));group.append(btn);
+ if(index>=0&&level.lesson===li&&view==='lab'){let list=el('div','mission-list');levels.forEach((l,i)=>{if(l.lesson!==li)return;let b=el('button','mission-link'+(i===index?' selected':''));let mark=el('span','dot '+(getRecord(i).completed?'done-dot':''),getRecord(i).completed?'✓':i===index?'●':'○');b.append(mark,el('span','',l.name));b.onclick=()=>showMission(i);if(i===index)b.setAttribute('aria-current','step');list.append(b)});group.append(list)}nav.append(group)})}
+function renderBoard(){const board=$('board');board.replaceChildren();board.style.setProperty('--cols',level.map[0].length);const cols=level.map[0].length;board.style.maxWidth= Math.min(475, cols*56)+'px';
+ level.map.forEach((r,y)=>[...r].forEach((t,x)=>{let key=x+','+y;const cell=el('div','cell '+(t==='#'?'wall':t==='E'?'exit':'path')+(visited.has(key)?' visited':''));cell.setAttribute('aria-label',y+1+'행 '+(x+1)+'열 '+(t==='#'?'벽':t==='E'?'출구':state.gems.includes(key)?'보석':'길')+(state.x===x&&state.y===y?' 로봇':''));
+ if(t==='E')cell.append(el('span','goal-sign','⇥'));
+ if(state.gems.includes(key))cell.append(el('span','gem'));
+ if(state.x===x&&state.y===y){let bot=el('span','bot');bot.style.transform='rotate('+state.dir*90+'deg)';let body=el('span','bot-body');let face=el('span','bot-face');face.append(el('i'),el('i'));body.append(el('span','bot-nose'),face);bot.append(body);cell.append(bot)}board.append(cell)}));
+ const total=initial(level).total;$('gemCounter').textContent=total-state.gems.length+' / '+total}
+function updateEditor(){const r=getRecord(), n=loc($('code').value);$('loc').textContent=n;$('currentLines').replaceChildren(document.createTextNode(n),el('em','',' 줄'));let gutter=$('gutter');gutter.replaceChildren();$('code').value.split('\n').forEach((_,i)=>gutter.append(el('div',activeLine===i+1?'active-line':'',i+1)));gutter.scrollTop=$('code').scrollTop;$('lineFocus').textContent=activeLine?activeLine+'행 실행':'편집 가능';if(r.baseline){const old=loc(r.baseline);$('beforeLines').replaceChildren(document.createTextNode(old),el('em','',' 줄'));let delta=n-old;$('comparisonInfo').textContent=(delta<0?Math.abs(delta)+'줄 감소':delta>0?delta+'줄 증가':'같은 줄 수')+' · 정확성과 가독성도 확인해요.'}else{$('beforeLines').replaceChildren(document.createTextNode('—'),el('em','',' 줄'));$('comparisonInfo').textContent='첫 번째 해결 코드를 기준으로 저장하세요.'}}
+function updateHint(){const r=getRecord(), h=r.hint||0;$('hintContent').replaceChildren(h?el(h===3?'pre':'p','',level.hints[h-1]):el('p','','어디에서 막혔나요? 먼저 예상한 결과와 실제 결과를 비교해 보세요.'));$('hintDots').replaceChildren(...[1,2,3].map(i=>el('i',i<=h?'revealed':'')));$('hintButton').textContent=h>=3?'힌트 처음부터':'힌트 '+(h+1)+' 보기'}
+function renderCommands(){let commands=[['moveForward()','moveForward()'],['turnLeft()','turnLeft()'],['collectGem()','collectGem()']];if(level.lesson>=1)commands.push(['func … { }','func myFunction() {\n    \n}'],['turnRight()','turnRight()']);if(level.lesson>=2)commands.push(['for …','for _ in 1...3 {\n    \n}'],['if isOnGem','if isOnGem {\n    collectGem()\n}'],['if isBlocked','if isBlocked {\n    turnLeft()\n}'],['else { }','else {\n    \n}']);$('commands').replaceChildren(...commands.map(([label,code])=>{let b=el('button','cmd'+(/^(func|for|if|else)/.test(label)?' concept':''),label);b.onclick=()=>insert(code);return b}))}
+function insert(s){let t=$('code'),start=t.selectionStart,end=t.selectionEnd;let prefix=start>0&&!/\s$/.test(t.value.slice(0,start))?'\n':'';t.setRangeText(prefix+s+'\n',start,end,'end');t.focus();codeChanged()}
+function updateButtons(){$('run').textContent=running?'Ⅱ 일시 정지':'▶ 코드 실행';$('step').disabled=running;$('baseline').disabled=!traceResult||!finished||!traceResult.arrived||!!traceResult.error;$('nextMission').disabled=index===levels.length-1;$('nextMission').textContent=index===-1?'미로 제작소':index===levels.length-1?'마지막 미션':'다음 미션 ›'}
+function stopTimer(){clearTimeout(timer);timer=null;running=false}
+function resetScene(show=true){stopTimer();state=initial(level);traceResult=null;cursor=0;finished=false;activeLine=null;visited=new Set([state.x+','+state.y]);renderBoard();updateEditor();updateButtons();if(show)status('실행 준비 완료','코드를 작성하고 실행을 눌러 보세요.')}
+function showMission(i){if(!levels[i])return;stopTimer();customActive=null;index=i;level=levels[i];data.index=i;view='lab';$('recordsView').classList.add('hidden');$('labView').classList.remove('hidden');$('breadcrumb').textContent='학습실 / '+(level.lesson+1)+'차시';$('lessonLabel').textContent=(level.lesson+1)+'차시 · '+lessons[level.lesson].title;$('missionTitle').textContent=level.name;$('missionTask').textContent=level.task;$('code').value=getRecord().code??level.starter;$('reflection').value=getRecord().reflection||'';resetScene();renderNav();renderCommands();updateHint();save();if(window.innerWidth<=600)window.scrollTo({top:0,behavior:'instant'})}
+function codeChanged(){getRecord().code=$('code').value;resetScene(false);status('코드가 수정되었어요','실행하거나 한 단계씩 확인해 보세요.');save()}
+function startAttempt(){let r=getRecord();r.attempts++;r.code=$('code').value;traceResult=evaluate(r.code,level);cursor=0;finished=false;state=initial(level);visited=new Set([state.x+','+state.y]);renderBoard();status('실행 중','로봇이 명령을 따라가고 있어요.');save()}
+function applyStep(){if(cursor>=traceResult.trace.length){finishAttempt();return false}const f=traceResult.trace[cursor++];state={...state,...f};visited.add(state.x+','+state.y);activeLine=f.line;renderBoard();updateEditor();status('실행 '+cursor+' / '+traceResult.trace.length,f.line+'행 · '+f.comment);if(cursor>=traceResult.trace.length){finishAttempt();return false}return true}
+function finishAttempt(){if(finished)return;stopTimer();finished=true;let r=getRecord();r.lastLines=traceResult.lines;r.lastActions=traceResult.actions;
+ r.history ||= []; r.history.push({at:Date.now(),lines:traceResult.lines,actions:traceResult.actions,success:traceResult.success,arrived:traceResult.arrived,error:traceResult.error||null,hints:r.hint||0,used:traceResult.used||[]});if(r.history.length>60)r.history.splice(0,r.history.length-60);
+ if(traceResult.error){r.errors=(r.errors||0)+1;activeLine=traceResult.errLine;status('디버깅이 필요해요',traceResult.error,'bad')}
+ else if(traceResult.success){r.completed=true;r.bestLines=r.bestLines==null?traceResult.lines:Math.min(r.bestLines,traceResult.lines);r.lastSuccessCode=$('code').value; r.firstSuccessLines??=traceResult.lines;status('미션 성공!','모든 보석을 모으고 출구에 도착했어요. 코드를 개선하거나 다음 미션에 도전해 보세요.','good')}
+ else if(traceResult.arrived){status('출구 도착! 개념을 적용해 보세요.',traceResult.missing.map(k=>missingText[k]).join(' · ')+'을(를) 활용해 다시 해결하세요.','bad')}
+ else {status('아직 미션을 완성하지 못했어요',state.gems.length? '남은 보석 '+state.gems.length+'개를 모으고 출구로 이동하세요.':'보석 수집 완료! 출구까지 이동하세요.','bad')}
+ save();updateEditor();updateButtons();renderNav()}
+function pulse(){if(!running)return;if(applyStep()&&running)timer=setTimeout(pulse,Number($('speed').value))}
+$('run').onclick=()=>{if(running){stopTimer();status('일시 정지','실행을 누르면 이어서 진행할 수 있어요.');updateButtons();return}if(!traceResult||finished)startAttempt();running=true;updateButtons();pulse()};
+$('step').onclick=()=>{if(!traceResult||finished)startAttempt();applyStep();updateButtons()};
+$('reset').onclick=()=>resetScene();
+$('restore').onclick=()=>{if(confirm('현재 미션의 코드를 초기 코드로 되돌릴까요? 저장된 비교 기준과 학습 기록은 유지됩니다.')){$('code').value=level.starter;codeChanged()}};
+$('code').addEventListener('input',codeChanged);$('code').addEventListener('scroll',()=>$('gutter').scrollTop=$('code').scrollTop);$('code').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();let t=$('code');t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');codeChanged()}else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('run').click()}});
+$('nextMission').onclick=()=>index===-1?openBuilder():showMission(index+1);
+$('hintButton').onclick=()=>{let r=getRecord();r.hint=(r.hint||0)%3+1;r.maxHint=Math.max(r.maxHint||0,r.hint);updateHint();save()};
+$('baseline').onclick=()=>{if(!traceResult?.arrived||traceResult.error||!finished)return;getRecord().baseline=$('code').value;updateEditor();save();toast('개선 전 코드가 저장되었어요.')};
+$('reflection').addEventListener('input',()=>{getRecord().reflection=$('reflection').value;save()});
+function modal(title,body){$('modalTitle').textContent=title;$('modalBody').replaceChildren(body);$('modal').showModal()}
+$('closeModal').onclick=()=>$('modal').close();
+$('compareOpen').onclick=()=>{let r=getRecord(),box=el('div');let grid=el('div','dialog-code');for(const [title,code] of [['개선 전',r.baseline||'아직 저장된 기준이 없습니다.'],['현재 코드',$('code').value]]){let col=el('div');col.append(el('h3','',title),el('pre','',code));grid.append(col)}box.append(grid,el('p','notice','비교 기준: 주석·빈 줄을 제외한 실제 코드 줄 수입니다. 함수 정의와 중괄호 줄도 포함합니다. 줄 수만으로 좋은 코드를 판단하지 마세요.'));modal('개선 전후 코드 비교',box)};
+$('openGuide').onclick=()=>{let box=el('div'),list=el('ol','guide-list');for(const t of ['미로의 보석을 모두 수집하고 초록색 출구에 도착하세요. 루미의 시작 방향은 오른쪽(동쪽)입니다.','명령어 도구상자에서 코드를 넣거나 직접 작성하고 코드 실행을 누르세요. 한 단계 버튼으로 동작을 따라갈 수 있어요.','1차시에는 moveForward(), turnLeft(), collectGem()을 사용해요. 오른쪽 회전은 turnLeft() 세 번으로 만들 수 있어요.','2차시에는 func name() { ... }로 함수를 정의하고 name()으로 호출해요.','3차시의 for _ in 1...3 { ... }는 3번 반복합니다. if isOnGem { ... }, if isBlocked { ... }와 else도 사용할 수 있어요.','4차시는 먼저 해결 코드를 저장하고 개선한 코드를 비교하세요. 정확성·효율성·가독성을 함께 평가합니다.','막힌 경우 힌트는 한 단계씩 확인하고 워크북에 기록하세요. 기록은 현재 브라우저에만 저장됩니다.'])list.append(el('li','',t));box.append(list,el('p','notice','이 웹앱은 Swift Playground 자체가 아닙니다. 인수·변수·반환값 등 완전한 Swift 문법을 지원하지 않는 학습용 모의 실행기이며, 미로는 독자적으로 제작했습니다.'));modal('CODE MAZE LAB 사용법',box)};
+const rubric=[
+['문제 해결','힌트를 받아 일부 해결한다.','핵심 개념으로 미션을 해결한다.','해결 과정과 다른 방법을 설명한다.'],
+['효율성','반복되는 명령을 찾고 있다.','함수·반복을 활용해 코드를 개선한다.','필요한 위치에 함수·반복을 적절하게 적용한다.'],
+['가독성','함수 이름과 들여쓰기를 점검한다.','의미 있는 이름과 들여쓰기를 사용한다.','다른 사람이 이해하기 쉽게 구조화한다.'],
+['협업','역할과 의견 나누기를 연습한다.','역할을 수행하며 피드백을 나눈다.','근거를 들어 함께 오류를 해결한다.']];
+function makeInput(label,value,cb,placeholder){let d=el('div');d.append(el('label','label',label));let t=el('textarea');t.placeholder=placeholder||'';t.value=value||'';t.setAttribute('aria-label',label);t.oninput=()=>{cb(t.value);save()};d.append(t);return d}
+function recordPanel(title,whole=false){let p=el('section','panel record-panel'+(whole?' full':''));p.append(el('h2','',title));return p}
+function makeButton(title,fn,primary=false){let b=el('button',primary?'primary-btn':'outline-btn',title);b.onclick=fn;return b}
+function exportData(){const output={program:'CODE MAZE LAB',exportedAt:new Date().toISOString(),missions:levels.map((l,i)=>({mission:l.name,lesson:l.lesson+1,...getRecord(i)})),journal:data.journal,rubric:data.rubric,peer:data.peer,criteria:data.criteria||''};let a=el('a');let url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));a.href=url;a.download='code-maze-learning-record.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('학습 기록 파일을 만들었어요.')}
+function exportCSV(){const rows=[['차시','미션','성공','시도','오류','최대 힌트 단계','최근 줄 수','비교 기준 줄 수','기록'],...levels.map((l,i)=>{let r=getRecord(i);return [l.lesson+1,l.name,r.completed?'완료':'미완료',r.attempts||0,r.errors||0,r.maxHint||0,r.lastLines??'',r.baseline?loc(r.baseline):'',r.reflection||'']})];const csv=rows.map(row=>row.map(v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='code-maze-missions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function openRecords(teacher=false){stopTimer();view=teacher?'teacher':'records';$('labView').classList.add('hidden');let root=$('recordsView');root.classList.remove('hidden');root.replaceChildren();$('breadcrumb').textContent=teacher?'학습실 / 교사용 보기':'학습실 / 나의 워크북';renderNav();
+ let header=el('div','records-header');let heading=el('div');heading.append(el('h1','',teacher?'교사용 운영·관찰 기록':'나의 코딩 워크북'),el('p','',teacher?'이 기기에 저장된 학습 기록과 수업 운영 안내':'나의 미션, 코드 개선, 배움과 피드백을 한곳에서 정리하세요.'));let actions=el('div','header-actions');actions.append(makeButton('학습실 돌아가기',()=>showMission(index>=0?index:data.index||0)),makeButton('인쇄 / PDF',()=>window.print()),makeButton(teacher?'학생 워크북':'교사용 대시보드',()=>teacher?openRecords(false):openTeacher()));header.append(heading,actions);root.append(header);let grid=el('div','record-panels');root.append(grid);
+ let sum=recordPanel('나의 학습 현황',true),metrics=el('div','metrics');let counters=[['완료한 미션',levels.filter((_,i)=>getRecord(i).completed).length+'/12'],['코드 실행 횟수',levels.reduce((n,_,i)=>n+(getRecord(i).attempts||0),0)],['오류 발견',levels.reduce((n,_,i)=>n+(getRecord(i).errors||0),0)]];for(const [name,num] of counters){let m=el('div','metric');m.append(el('span','',name),el('strong','',num));metrics.append(m)}sum.append(metrics);grid.append(sum);
+ let mission=recordPanel('미션별 학습 기록',true),wrap=el('div','table-wrap'),table=el('table','record-table'),thead=el('thead'),hr=el('tr');for(const label of ['차시 / 미션','상태','실행','줄 수','비교 전','힌트','배움 기록'])hr.append(el('th','',label));thead.append(hr);table.append(thead);let tbody=el('tbody');levels.forEach((l,i)=>{let r=getRecord(i),row=el('tr');let td=el('td'),b=el('button','', (l.lesson+1)+'차시 · '+l.name);b.onclick=()=>showMission(i);td.append(b);row.append(td,...[r.completed?'✓ 완료':'진행 전/중',r.attempts||0,r.lastLines??'—',r.baseline?loc(r.baseline):'—',r.maxHint||0,r.reflection||'—'].map(v=>el('td','',v)));tbody.append(row)});table.append(tbody);wrap.append(table);mission.append(wrap);let exp=el('div','record-buttons');exp.append(makeButton('학습 기록 JSON 저장',exportData),makeButton('미션 기록 CSV 저장',exportCSV));mission.append(exp);grid.append(mission);
+ if(teacher){let guide=recordPanel('4차시 운영 가이드',true), t=el('div','table-wrap'), tb=el('table','record-table');const arr=[['1차시 · 탐색','명령 챕터 / 미션 1~3','실행 순서 예상 → 미션 → 좋은 코드 기준 토의'],['2차시 · 개념','함수 챕터 / 미션 4~6','정의·호출 구분 → 줄 수 비교 → 2분 티치백'],['3차시 · 적용','for 및 if / 미션 7~9','5분마다 역할 교대 → 버그 고치기 → 피드백'],['4차시 · 종합','미션 10~12','기준 코드 저장 → 개선 → 발표·상호평가']];for(const row of arr){let tr=el('tr');row.forEach(v=>tr.append(el('td','',v)));tb.append(tr)}t.append(tb);guide.append(t,el('p','notice','수업 전 Swift Playground와 학습 콘텐츠를 미리 준비하세요. 웹앱은 앱과 함께 사용하는 보조 도구로, 실제 교실 학생 데이터를 모으는 서버 기능은 없습니다.'),el('p','','빠른 학생: 다른 방식으로 풀고 변형 미로 설계하기. 도움이 필요한 학생: 3단계 힌트, 짝 코딩 및 필수 미션 먼저 수행. 기기 부족 시 2인 1대, 네트워크 장애 시 종이 미로 활동으로 전환.'));grid.append(guide)}
+ let journal=recordPanel('배움 일지');let form=el('div','journal');for(const [key,title,ph] of [['goal','학습 목표','이번 챌린지에서 배우고 싶은 것'],['learn','새롭게 알게 된 점','함수, 반복, 조건 중 새로 이해한 개념'],['debug','막힌 지점과 해결 방법','예상과 실제 결과 / 수정한 코드'],['next','다음 도전','다음에 개선할 점']])form.append(makeInput(title,data.journal[key],v=>data.journal[key]=v,ph));journal.append(form);grid.append(journal);
+ let assess=recordPanel('자기평가 · 동료평가 루브릭'),criteria=el('input','criterion');criteria.placeholder='우리가 정한 좋은 코드 기준 1~2개';criteria.value=data.criteria||'';criteria.setAttribute('aria-label','우리가 정한 좋은 코드 기준');criteria.oninput=()=>{data.criteria=criteria.value;save()};assess.append(el('p','subtle','1차시에 합의한 기준을 추가하고, 4차시에 평가하세요.'),criteria);for(const mode of ['rubric','peer']){assess.append(el('h3','',mode==='rubric'?'나의 자기평가':'친구의 동료평가'));rubric.forEach(([label,...desc],i)=>{let row=el('div','rubric-row');let info=el('div');info.append(el('strong','',label),el('small','',desc.map((d,j)=>['도전','성장','완성'][j]+': '+d).join(' / ')));let select=el('select');select.setAttribute('aria-label',(mode==='rubric'?'자기평가 ':'동료평가 ')+label);for(const value of ['', '도전','성장','완성']){let o=el('option','',value||'선택');o.value=value;select.append(o)}select.value=data[mode][i]||'';select.onchange=()=>{data[mode][i]=select.value;save()};row.append(info,select);assess.append(row)})}let peer=el('div','journal');peer.append(makeInput('친구에게 남기는 피드백',data.peer.feedback,v=>data.peer.feedback=v,'좋았던 점과 개선할 점을 적으세요.'));assess.append(peer);grid.append(assess);root.append(el('footer','','학습 기록은 이 브라우저에만 저장되며, 기기 간에 자동 동기화되지 않습니다.'));save();window.scrollTo({top:0,behavior:'instant'})}
+$('navRecords').onclick=$('openRecords').onclick=$('workbook').onclick=()=>openRecords(false);$('navTeacher').onclick=()=>openTeacher();$('home').onclick=e=>{e.preventDefault();showMission(0)};
+showMission(index);
+
+</script>
+<script>
+(function(root){
+const TYPES={'#':'wall','.':'floor','S':'start','G':'gem-cell','E':'exit-cell'};
+const dirs=[[0,-1],[1,0],[0,1],[-1,0]];
+function validateMaze(input){
+ if(!input||typeof input.name!=='string'||!input.name.trim()||input.name.trim().length>45)return {ok:false,message:'미로 이름을 1~45자로 적어 주세요.'};
+ const map=input.map; if(!Array.isArray(map)||![5,7,9].includes(map.length)||!map.every(r=>typeof r==='string'&&r.length===map.length&&/^[#.SGE]+$/.test(r)))return {ok:false,message:'5×5, 7×7 또는 9×9 미로만 사용할 수 있어요.'};
+ const n=map.length;let start,end,gems=[],starts=0,ends=0;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){let c=map[y][x];if((y===0||x===0||y===n-1||x===n-1)&&c!=='#')return {ok:false,message:'외곽은 모두 벽이어야 해요.'};if(c==='S'){start=[x,y];starts++}if(c==='E'){end=[x,y];ends++}if(c==='G')gems.push([x,y])}
+ if(starts!==1||ends!==1)return {ok:false,message:'출발점과 출구를 각각 하나씩 배치하세요.'};
+ if(!gems.length||gems.length>10)return {ok:false,message:'보석을 1~10개 배치해 주세요.'};
+ function route(from,to){const q=[from], seen=new Map([[from.join(','),null]]);while(q.length){const pos=q.shift();if(pos.join(',')===to.join(',')){let path=[],key=to.join(',');while(seen.get(key)){const prev=seen.get(key);path.unshift(prev.dir);key=prev.key}return path}dirs.forEach(([dx,dy],dir)=>{const next=[pos[0]+dx,pos[1]+dy],key=next.join(',');if(map[next[1]]?.[next[0]]&&map[next[1]][next[0]]!=='#'&&!seen.has(key)){seen.set(key,{key:pos.join(','),dir});q.push(next)}})}return null}
+ // Reachability and an executable proof path. The proof is not shown to the student.
+ let pos=start.slice(),dir=1,remaining=new Set(gems.map(g=>g.join(','))),commands=[];
+ for(const target of [...gems,end]){let path=route(pos,target);if(!path)return {ok:false,message:'출발점에서 모든 보석과 출구에 닿을 수 있어야 해요. 막힌 길을 연결해 보세요.'};for(const d of path){while(dir!==d){commands.push('turnLeft()');dir=(dir+3)%4}commands.push('moveForward()');pos=[pos[0]+dirs[d][0],pos[1]+dirs[d][1]];if(remaining.has(pos.join(','))){commands.push('collectGem()');remaining.delete(pos.join(','))}}}
+ let proof=root.Maze?.evaluate(commands.join('\n'),{map});if(proof&&!proof.success)return {ok:false,message:'미로가 복잡해서 실행 제한을 넘었어요. 통로를 조금 단순하게 바꿔 보세요.'};
+ return {ok:true,message:'해결 가능한 미로예요! 보석 '+gems.length+'개와 출구가 모두 연결돼 있어요.',gems:gems.length,name:input.name.trim(),map:[...map],solution:commands.join('\n')};
+}
+function encodeMaze(maze){let text=JSON.stringify({name:maze.name,map:maze.map});return 'CML2.'+btoa(Array.from(new TextEncoder().encode(text),b=>String.fromCharCode(b)).join('')).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
+function decodeMaze(code){try{if(typeof code!=='string'||code.length>2500||!code.startsWith('CML2.'))throw Error();let s=code.slice(5).replaceAll('-','+').replaceAll('_','/');const bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return validateMaze(JSON.parse(new TextDecoder().decode(bytes)))}catch{return {ok:false,message:'올바른 CODE MAZE 공유 코드를 붙여 넣으세요.'}}}
+function classify(error){if(!error)return 'none';if(error.includes('벽'))return 'wall';if(error.includes('보석이 없'))return 'gem';if(error.includes('정의되지 않은')||error.includes('함수 이름'))return 'function';if(error.includes('반복 범위')||error.includes('실행 횟수'))return 'loop';if(error.includes('지원하는 조건'))return 'condition';return 'syntax'}
+function coach(code,level){
+ const r=root.Maze.evaluate(code,level),kind=classify(r.error),line=r.errLine;
+ const last=r.trace.at(-1)||root.Maze.initial(level);
+ if(r.error){
+ let prompts={
+ wall:['길이 막혔어요','문제가 발생한 위치에서 루미가 바라보는 방향의 다음 칸은 무엇인가요?','코드를 한 단계씩 실행하고 벽에 닿기 직전의 방향을 확인하세요. 오른쪽 회전은 turnLeft() 세 번으로 만들 수 있어요.','if isBlocked {\n    turnLeft()\n}\n// 실제 미로 방향에 맞게 조정하세요.'],
+ gem:['빈 칸에서 보석을 수집했어요','collectGem()을 호출하기 직전에 루미는 보석 위에 있나요?','보석 칸에 도착한 뒤 수집하거나, 보석이 있을 때만 실행하는 조건을 생각해 보세요.','if isOnGem {\n    collectGem()\n}'],
+ function:['함수 이름 또는 호출을 확인해요','호출한 함수가 먼저 올바른 이름으로 정의됐나요?','대소문자와 괄호를 비교하세요. turnRight()도 직접 정의해야 해요.','func myFunction() {\n    // 할 일을 적기\n}\nmyFunction()'],
+ loop:['반복 또는 호출이 너무 많아요','정해진 반복 횟수와 실제 통과해야 할 칸 수가 맞나요?','중첩 반복이나 자기 자신을 호출하는 함수가 없는지 확인하세요.','for _ in 1...3 {\n    moveForward()\n}\n// 횟수를 알맞게 바꾸세요.'],
+ condition:['지원하는 조건을 확인해요','보석이나 벽을 확인할 때 어떤 조건을 쓰나요?','이 실습실은 isOnGem, isBlocked, isBlockedLeft, isBlockedRight를 지원해요.','if isOnGem {\n    collectGem()\n}'],
+ syntax:['코드 문법을 확인해요','명령어 뒤에는 ()가 있나요? 열린 중괄호와 닫힌 중괄호가 한 쌍인가요?','오류가 표시된 행과 그 바로 앞 행을 함께 살펴보세요. 이 실습실은 일부 Swift 문법만 지원해요.','moveForward()\n// 함수나 반복문에는 { } 필요']
+ }[kind];return {kind,title:prompts[0],detail:(line?line+'행 · ':'')+r.error.replace(/^\d+행: /,''),hints:prompts.slice(1),result:r}}
+ if(r.success){return {kind:'success',title:'미션 성공이 가능한 코드예요!',detail:'모의 분석 결과, 보석을 모두 모으고 출구에 도착할 수 있어요. 실제 실행을 완료해 기록을 남기세요.',hints:['같은 명령 묶음이 여러 곳에서 반복되나요?','함수 이름이 실제 동작을 설명하는지, 들여쓰기가 맞는지 살펴보세요.','함수 정의와 호출을 나누어 쓰고 실행 결과가 동일한지 다시 확인하세요.'],result:r}}
+ if(r.arrived&&r.missing.length){return {kind:'concept',title:'핵심 개념을 더 적용해 보세요',detail:'미로에는 도착하지만 차시의 일부 핵심 개념이 실제 실행되지 않았어요.',hints:['정의한 함수는 호출했나요? 작성한 for·if가 실제로 실행되나요?','미션 설명을 다시 읽고 아직 쓰지 않은 개념을 찾아 적용하세요.','함수 안에서 반복 또는 조건을 실행하는 방법을 명령어 도구상자에서 확인해 보세요.'],result:r}}
+ let remaining=last.gems.length;
+ return {kind:'unfinished',title:remaining?'아직 남은 보석이 있어요':'출구까지 이동해요',detail:'모의 실행 종료 위치: '+(last.y+1)+'행 '+(last.x+1)+'열 · 남은 보석 '+remaining+'개',hints:['미로가 끝났을 때 루미는 어디에 있고 어느 방향을 보고 있을까요?','현재 위치에서 다음 보석 또는 출구까지의 경로를 종이에 먼저 표시해 보세요.','moveForward()\nturnLeft()\n// 필요한 방향과 횟수를 결정하세요.'],result:r};
+}
+const isCode=s=>typeof s==='string'&&/^[A-Za-z0-9-]{2,20}$/.test(s);
+const num=(v,max=100000)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+function validatePacket(incoming){
+ if(!incoming||incoming.format!=='CML-classroom-v2'||!isCode(incoming.studentCode)||!Array.isArray(incoming.missions)||incoming.missions.length!==12||!num(incoming.exportedAt,Date.now()+86400000)||incoming.exportedAt<1600000000000)return null;
+ const missions=[];for(const m of incoming.missions){if(!m||typeof m.completed!=='boolean'||!num(m.attempts)||!num(m.errors)||m.errors>m.attempts||!num(m.hints,3)||![m.bestLines,m.baselineLines].every(v=>v===null||num(v,20000)))return null;missions.push({completed:m.completed,attempts:m.attempts,errors:m.errors,hints:m.hints,bestLines:m.bestLines,baselineLines:m.baselineLines})}
+ return {format:'CML-classroom-v2',studentCode:incoming.studentCode.toUpperCase(),exportedAt:incoming.exportedAt,missions}
+}
+root.MazeExtras={TYPES,validateMaze,encodeMaze,decodeMaze,coach,classify,isCode,validatePacket};
+})(globalThis);
+
+</script>
+<script>
+'use strict';
+const X=MazeExtras;
+const defaultMap=(n=7)=>Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>y===0||x===0||y===n-1||x===n-1?'#':y===1&&x===1?'S':y===n-2&&x===n-2?'E':y===1&&x===n-2?'G':'.').join(''));
+let draft={name:'나만의 미로',map:defaultMap()},paint='G';
+let coachStep=0;
+function getStandard(){return Number.isInteger(data.index)&&levels[data.index]?data.index:0}
+function backToLab(){showMission(getStandard())}
+function openExtra(kind,title,description){
+ stopTimer();view=kind;$('labView').classList.add('hidden');const root=$('recordsView');root.classList.remove('hidden');root.replaceChildren();$('breadcrumb').textContent='학습실 / '+title;
+ renderNav();
+ let header=el('div','records-header'),heading=el('div'),actions=el('div','header-actions');heading.append(el('h1','',title),el('p','',description));actions.append(makeButton('학습실 돌아가기',backToLab));header.append(heading,actions);root.append(header);
+ window.scrollTo({top:0,behavior:'instant'});return {root,actions};
+}
+function downloadFile(filename,value,type='application/json'){const url=URL.createObjectURL(new Blob([value],{type}));const a=el('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function copyValue(value,element){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>toast('복사했어요.'),()=>{element?.focus();element?.select();toast('선택된 내용을 직접 복사하세요.')})}else{element?.focus();element?.select();toast('선택된 내용을 직접 복사하세요.')}}
+function inputText(value,label,placeholder=''){const t=el('input','criterion');t.value=value||'';t.placeholder=placeholder;t.setAttribute('aria-label',label);return t}
+function codeCoach(){
+ const feedback=X.coach($('code').value,level);let record=getRecord();record.tutorUses=(record.tutorUses||0)+1;save();coachStep=0;
+ let box=el('div'),head=el('div','coach-card'),hints=el('div'),tools=el('div','coach-foot');head.append(el('h3','',feedback.title),el('p','',feedback.detail),el('p','mini-sub','코드와 미로를 모의 실행한 규칙 기반 진단입니다. 학습 성공 기록은 실제 실행 후에 저장됩니다.'));
+ let hintBtn=makeButton('생각 힌트 1 보기',()=>{let num=coachStep++;let hint=el('div','coach-hint');hint.append(el('strong','', ['1단계 · 생각 열기','2단계 · 방향 잡기','3단계 · 코드 일부'][num]),el('p','',feedback.hints[num]));hints.append(hint);record.coachHint=Math.max(record.coachHint||0,coachStep);save();hintBtn.disabled=coachStep===3;hintBtn.textContent=coachStep===3?'힌트 모두 확인':'생각 힌트 '+(coachStep+1)+' 보기'},true);
+ let promptBtn=makeButton('AI 질문 만들기',()=>{const prompt='나는 Swift 기초를 배우는 학생이야. 답 전체를 알려주지 말고 현재 코드의 문제를 질문과 힌트로 단계적으로 설명해 줘. 실제 Swift Playground가 아닌 제한된 학습용 모의 실행기야. 로봇은 동쪽을 보고 시작해. 지도: # 벽, . 길, S 시작, G 보석, E 출구.\n미션: '+level.task+'\n'+level.map.join('\n')+'\n코드:\n'+$('code').value+'\n진단: '+feedback.detail;let p=el('div','coach-hint'),area=el('textarea','criterion');area.value=prompt;area.readOnly=true;area.rows=7;p.append(el('p','','코드와 미로만 포함한 질문입니다. 개인 정보가 없는지 확인 후 ChatGPT 등에서 직접 이용하세요.'),area,makeButton('질문 복사',()=>copyValue(area.value,area)));box.append(p);promptBtn.disabled=true});
+ tools.append(hintBtn,promptBtn);box.append(head,hints,tools);modal('루미 코딩 코치',box)
+}
+$('coachOpen').onclick=codeCoach;
+function miniMap(map){const node=el('div','mini-map');node.style.setProperty('--size',map.length);map.forEach(row=>[...row].forEach(c=>node.append(el('i',X.TYPES[c]))));return node}
+function showCustom(maze){
+ const checked=X.validateMaze(maze);if(!checked.ok){toast(checked.message);return}
+ stopTimer();customActive=maze;index=-1;level={lesson:3,name:maze.name,map:maze.map,task:'직접 설계한 미로의 보석을 모두 모으고 출구에 도착하세요. 더 읽기 쉬운 코드에도 도전해요.',starter:'// 나만의 미로를 해결해 보세요.\n',hints:['루미의 첫 방향은 동쪽이에요. 첫 보석까지 경로를 찾아보세요.','보석에 올라간 뒤 수집하고, 같은 이동이 반복되면 함수나 반복문을 사용해 보세요.','if isOnGem {\n    collectGem()\n}']};
+ view='lab';$('recordsView').classList.add('hidden');$('labView').classList.remove('hidden');$('breadcrumb').textContent='미로 제작소 / 사용자 미션';$('lessonLabel').textContent='내가 만든 미로 · 창작 챌린지';$('missionTitle').textContent=level.name;$('missionTask').textContent=level.task;$('code').value=getRecord().code??level.starter;$('reflection').value=getRecord().reflection||'';resetScene();renderNav();renderCommands();updateHint();save();window.scrollTo({top:0,behavior:'instant'})
+}
+function saveDraft(){
+ const r=X.validateMaze(draft);if(!r.ok)return r;
+ const exists=data.customMazes.find(m=>m.name===r.name&&JSON.stringify(m.map)===JSON.stringify(r.map));if(exists)return {...r,maze:exists};
+ if(data.customMazes.length>=50)return {ok:false,message:'미로는 최대 50개까지 저장할 수 있어요. 사용하지 않는 미로를 지워 주세요.'};
+ const maze={id:typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2),name:r.name,map:r.map,createdAt:Date.now()};data.customMazes.push(maze);save();return {...r,maze}
+}
+function shareMaze(maze){
+ const code=X.encodeMaze(maze),box=el('div','studio-form'),field=inputText(code,'미로 공유 코드');field.readOnly=true;
+ box.append(el('p','','친구에게 이 HTML 파일과 공유 코드를 전달하세요. 친구가 미로 제작소에서 코드를 붙여 넣으면 같은 미로에 도전할 수 있어요.'),el('label','label','공유 코드'),field,makeButton('공유 코드 복사',()=>copyValue(code,field),true),el('p','notice','미로 이름과 지도만 포함하며, 학생의 코드나 평가 기록은 공유되지 않습니다. 오프라인 파일에서는 웹 링크 대신 공유 코드를 사용합니다.'));modal('친구에게 미로 출제하기',box)
+}
+function openBuilder(){let {root,actions}=openExtra('builder','미로 제작소','문제를 푸는 사람에서, 문제를 설계하는 사람으로.');actions.append(makeButton('성장 리포트',openGrowth));let layout=el('div','studio-grid'),left=el('section','panel studio-panel'),right=el('section','panel studio-panel');layout.append(left,right);root.append(layout);
+ let form=el('div','studio-form'),name=inputText(draft.name,'미로 이름','미로 이름');name.maxLength=45;name.className='';name.oninput=()=>{draft.name=name.value;changeStatus()};
+ const size=el('select');size.setAttribute('aria-label','미로 크기');[5,7,9].forEach(n=>{let o=el('option','',n+'×'+n);o.value=n;size.append(o)});size.value=draft.map.length;
+ let opts=el('div','studio-options');let nf=el('div'),sf=el('div');nf.append(el('label','label','미로 이름'),name);sf.append(el('label','label','격자 크기'),size);opts.append(nf,sf);form.append(opts);left.append(el('h2','','미로 설계하기'),form);
+ let palette=el('div','palette'),grid=el('div','studio-board'),check=el('div','studio-status','출발점, 보석, 출구를 배치하고 길을 연결하세요. 시작 방향은 동쪽입니다.'),buttons=el('div','studio-actions');
+ function changeStatus(){check.className='studio-status';check.textContent='미로가 수정됐어요. 해결 가능한지 검사해 보세요.'}
+ function renderPalette(){palette.replaceChildren();for(const [type,label,mark] of [['.','길',''],['#','벽',''],['S','출발','▸'],['G','보석','◆'],['E','출구','⇥']]){let b=el('button',paint===type?'selected':'');b.setAttribute('aria-pressed',String(paint===type));b.append(el('span','palette-icon '+X.TYPES[type],mark),el('span','',label));b.onclick=()=>{paint=type;renderPalette()};palette.append(b)}}
+ function renderGrid(){grid.replaceChildren();const n=draft.map.length;grid.style.setProperty('--size',n);draft.map.forEach((row,y)=>[...row].forEach((c,x)=>{const outer=x===0||y===0||x===n-1||y===n-1;let b=el('button','studio-cell '+X.TYPES[c]+(outer?' fixed':''),{S:'▸',G:'◆',E:'⇥','#':'', '.':''}[c]);b.disabled=outer;b.setAttribute('aria-label',(y+1)+'행 '+(x+1)+'열 '+{'S':'출발','E':'출구','G':'보석','#':'벽','.':'길'}[c]);b.onclick=()=>{let map=draft.map.map(r=>[...r]);if(paint==='S'||paint==='E')map.forEach((r,yy)=>r.forEach((v,xx)=>{if(v===paint)map[yy][xx]='.'}));map[y][x]=paint;draft.map=map.map(r=>r.join(''));renderGrid();changeStatus()};grid.append(b)}));size.value=n}
+ function result(r){check.className='studio-status '+(r.ok?'good':'bad');check.textContent=r.message}
+ size.onchange=()=>{draft.map=defaultMap(Number(size.value));renderGrid();changeStatus()};
+ left.append(el('p','mini-sub','도구를 선택하고 격자를 누르세요. 외곽 벽은 고정돼 있어요.'),palette,grid,check,buttons);
+ buttons.append(makeButton('해결 가능성 검사',()=>result(X.validateMaze(draft))),makeButton('저장하고 테스트',()=>{let r=saveDraft();result(r);if(r.ok){toast('미로를 저장했어요.');showCustom(r.maze)}},true),makeButton('미로 저장',()=>{let r=saveDraft();result(r);if(r.ok){toast('미로를 저장했어요.');renderSaved()}}),makeButton('새 격자',()=>{draft.map=defaultMap(draft.map.length);renderGrid();changeStatus()}));renderPalette();renderGrid();
+ right.append(el('h2','','나의 미로 컬렉션'));let saved=el('div','workspace-tools');right.append(saved);
+ function renderSaved(){saved.replaceChildren();if(!data.customMazes.length)saved.append(el('div','empty-state','아직 저장한 미로가 없어요. 첫 미로를 만들어 보세요.'));for(const m of [...data.customMazes].reverse()){let card=el('div','maze-card'),row=el('div','maze-card-title'),title=el('div');title.append(el('h3','',m.name),el('p','',m.map.length+'×'+m.map.length+' · '+(data.customRecords[m.id]?.completed?'✓ 테스트 성공':'테스트 미완료')));row.append(title,miniMap(m.map));let buttons=el('div','maze-card-actions');buttons.append(makeButton('플레이',()=>showCustom(m),true),makeButton('편집',()=>{draft={name:m.name,map:[...m.map]};name.value=draft.name;renderGrid();changeStatus();toast('수정 후 새 미로로 저장할 수 있어요.')}),makeButton('공유',()=>shareMaze(m)),makeButton('삭제',()=>{if(confirm('이 미로와 제작소 전용 학습 기록을 삭제할까요?')){data.customMazes=data.customMazes.filter(a=>a.id!==m.id);delete data.customRecords[m.id];save();renderSaved()}}));card.append(row,buttons);saved.append(card)}}renderSaved();
+ let imp=el('div','studio-form'),share=inputText('','친구 미로 공유 코드','CML2. ...');share.className='';share.maxLength=2500;imp.append(el('h2','','친구가 만든 미로'),el('p','mini-sub','친구에게 받은 공유 코드를 붙여 넣어 새 미로를 만들어 보세요.'),share,makeButton('미로 불러오기',()=>{const r=X.decodeMaze(share.value.trim());if(!r.ok){toast(r.message);return}draft={name:r.name,map:[...r.map]};name.value=draft.name;renderGrid();result(r);toast('미로를 불러왔어요. 저장하고 테스트하세요.')}));right.append(imp)
+}
+function lessonStats(records){return lessons.map((l,i)=>({name:l.title,color:l.color,done:records.slice(i*3,i*3+3).filter(r=>r.completed).length}))}
+function drawLessonMeters(parent,stats,denom=3){stats.forEach(s=>{let row=el('div','lesson-meter'),track=el('div','meter-track'),fill=el('i');fill.style.width=100*s.done/denom+'%';fill.style.background=s.color;track.append(fill);row.append(el('strong','',s.name),track,el('span','',s.done+'/'+denom));parent.append(row)})}
+function getRecords(){return levels.map((_,i)=>getRecord(i))}
+function totals(rs){return {done:rs.filter(r=>r.completed).length,attempts:rs.reduce((n,r)=>n+(r.attempts||0),0),errors:rs.reduce((n,r)=>n+(r.errors||0),0)}}
+function metricBox(list){const metrics=el('div','metrics');for(const [name,value] of list){let m=el('div','metric');m.append(el('span','',name),el('strong','',value));metrics.append(m)}return metrics}
+function currentPacket(){return {format:'CML-classroom-v2',studentCode:(data.studentCode||'').toUpperCase(),exportedAt:Date.now(),missions:getRecords().map(r=>({completed:!!r.completed,attempts:r.attempts||0,errors:r.errors||0,hints:Math.max(r.maxHint||0,r.coachHint||0),bestLines:r.bestLines??null,baselineLines:r.baseline?loc(r.baseline):null}))}}
+function exportPacket(){const p=currentPacket();if(!X.isCode(p.studentCode)){toast('학생 코드부터 입력해 주세요. (예: STUDENT-01)');return}if(!X.validatePacket(p)){toast('기록 형식이 올바르지 않아요.');return}downloadFile('CML-'+p.studentCode+'.json',JSON.stringify(p,null,2));toast('익명 학습 기록을 저장했어요.')}
+function studentPacketPanel(){let p=recordPanel('교사에게 학습 기록 제출'),row=el('div','studentid-row'),id=inputText(data.studentCode,'익명 학생 코드','예: A-01');id.className='student-id';id.maxLength=20;id.oninput=()=>{data.studentCode=id.value.trim().toUpperCase();save()};row.append(id,makeButton('파일 저장',exportPacket,true));p.append(el('p','notice','교사가 정한 익명 코드(영문·숫자·하이픈 2~20자)를 입력하세요. 이름, 이메일, 코드 원문과 배움 일지는 포함하지 않고 미션별 완료·시도·오류·힌트·줄 수만 저장합니다.'),row);return p}
+function openGrowth(){
+ const {root,actions}=openExtra('growth','나의 성장 리포트','진도보다 과정, 결과보다 개선의 흔적을 살펴봐요.');actions.append(makeButton('인쇄 / PDF',()=>window.print()));const rs=getRecords(),t=totals(rs);
+ let hero=el('section','report-hero'),text=el('div');let ring=el('div','report-ring');ring.style.setProperty('--pct',100*t.done/12+'%');ring.append(el('span','',Math.round(100*t.done/12)+'%'));text.append(el('h2','',t.done===12?'12개의 미션을 모두 완주했어요!':t.done?t.done+'개의 미션을 해결했어요.':'새로운 코딩 여정의 시작!'),el('p','','실행하고 오류를 수정한 모든 과정이 학습의 기록이에요.'));hero.append(text,ring);root.append(hero);
+ let grid=el('div','record-panels');root.append(grid);
+ let total=recordPanel('나의 실습 기록',true);total.append(metricBox([['미션 완료',t.done+'/12'],['실행 횟수',t.attempts],['오류 발견',t.errors]]));grid.append(total);
+ let lesson=recordPanel('핵심 개념별 미션 진행률');drawLessonMeters(lesson,lessonStats(rs));lesson.append(el('p','mini-sub','각 차시 3개 미션 중 성공한 개수입니다. 실제 개념 숙달도는 별도의 설명·평가와 함께 살펴보세요.'));grid.append(lesson);
+ let attempts=recordPanel('최근 10번의 기본 미션 실행'),history=rs.flatMap((r,i)=>(r.history||[]).map(h=>({...h,mission:i+1}))).sort((a,b)=>a.at-b.at).slice(-10);if(!history.length)attempts.append(el('div','empty-state','새로운 실행을 완료하면 여기에서 줄 수와 성공 여부를 확인할 수 있어요.'));else{let chart=el('div','chart-bars'),max=Math.max(1,...history.map(h=>h.lines));history.forEach((h,i)=>{let col=el('div','chart-col'),bar=el('i',h.success?'':'fail');bar.style.height=Math.max(3,Math.round(h.lines/max*105))+'px';bar.title='미션 '+h.mission+' · '+h.lines+'줄 · '+(h.success?'성공':'미완료');col.append(el('b','',h.lines),bar,el('small','',i+1));chart.append(col)});attempts.append(chart,el('p','mini-sub','파란색: 성공 · 분홍색: 미완료/오류 · 높이: 코드 줄 수. 서로 다른 퍼즐의 줄 수는 직접적인 실력 비교 기준이 아니에요.'))}grid.append(attempts);
+ let compare=recordPanel('코드 개선 전후 비교',true),pairs=rs.map((r,i)=>({r,i,before:r.baseline?loc(r.baseline):r.firstSuccessLines??null,after:r.bestLines??null})).filter(x=>x.before!==null&&x.after!==null);if(!pairs.length)compare.append(el('div','empty-state','미션을 해결하고 비교 기준을 저장해 보세요. 성공한 코드의 최소 줄 수를 기준과 함께 표시해요.'));else{const bars=el('div','code-bars'),max=Math.max(1,...pairs.flatMap(p=>[p.before,p.after]));pairs.forEach(p=>{const row=el('div','code-bar-row');row.append(el('h3','',levels[p.i].name));for(const [label,value,cls] of [['기준',p.before,''],['최소',p.after,'after']]){let bar=el('div','bar-pair '+cls),track=el('div','meter-track'),fill=el('i');fill.style.width=(100*value/max)+'%';track.append(fill);bar.append(el('span','',label),track,el('strong','',value+'줄'));row.append(bar)}bars.append(row)});compare.append(bars,el('p','mini-sub','기준: 저장한 비교 코드(없으면 첫 성공 코드) · 최소: 미션을 성공한 코드 중 가장 적은 줄 수. 줄 수 감소가 가독성이나 역량 향상을 자동으로 보장하지는 않습니다.'))}grid.append(compare);
+ let debug=recordPanel('기본 미션 디버깅 경험'),counts={};rs.forEach(r=>(r.history||[]).forEach(h=>{if(h.error){let k=X.classify(h.error);counts[k]=(counts[k]||0)+1}}));const labels={wall:'벽과 이동 방향',gem:'보석 수집 조건',function:'함수 정의·호출',loop:'반복 범위',condition:'조건 문법',syntax:'기타 문법'};if(!Object.keys(counts).length)debug.append(el('div','empty-state','오류를 발견하고 수정하는 경험을 기록해요.'));else{Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([k,n])=>{let row=el('div','rubric-row');row.append(el('strong','',labels[k]),el('span','',n+'회'));debug.append(row)})}grid.append(debug);
+ grid.append(studentPacketPanel());
+ let creations=recordPanel('창작 챌린지');creations.append(metricBox([['제작한 미로',data.customMazes.length],['완주한 내 미로',Object.values(data.customRecords).filter(r=>r.completed).length],['코치 활용',rs.reduce((n,r)=>n+(r.tutorUses||0),0)]]),makeButton('미로 제작소 열기',openBuilder));grid.append(creations);
+ root.append(el('footer','','새 버전부터 완료된 실행 이력을 최대 60개씩 기록합니다. 이전 버전의 누적 현황은 그대로 유지됩니다.'))
+}
+function openTeacher(){
+ const {root,actions}=openExtra('teacher','교사용 대시보드','익명 학습 기록을 모아 개별 학생과 학급의 진행 상황을 확인하세요.');actions.append(makeButton('운영 가이드',()=>openRecords(true)),makeButton('인쇄 / PDF',()=>window.print()));let grid=el('div','record-panels');root.append(grid);
+ const importPanel=recordPanel('학생 기록 가져오기',true),drop=el('div','file-drop'),input=el('input');input.type='file';input.accept='.json,application/json';input.multiple=true;input.setAttribute('aria-label','학생 기록 JSON 파일 선택');let message=el('p','mini-sub','학생이 성장 리포트에서 저장한 CML-학생코드.json 파일을 선택하세요.');drop.append(el('strong','','학습 기록 파일 선택'),input,message);importPanel.append(drop,el('p','notice','서버 수집을 하지 않는 오프라인 집계 방식입니다. 학생별 익명 코드를 중복 없이 배정하고, 새 파일을 받으면 다시 가져오세요. 같은 코드는 최신 날짜의 기록으로 갱신됩니다.'));grid.append(importPanel);
+ const dashboard=el('div','record-panels record-panel full');dashboard.style.padding='0';dashboard.style.gridColumn='1/-1';grid.append(dashboard);
+ input.onchange=async()=>{let added=0,skipped=0;for(const file of [...input.files].slice(0,100)){try{if(file.size>100000)throw Error();let packet=X.validatePacket(JSON.parse(await file.text()));if(!packet)throw Error();const previous=data.classroom[packet.studentCode];if(previous&&previous.exportedAt>=packet.exportedAt){skipped++;continue}data.classroom[packet.studentCode]=packet;added++}catch{skipped++}}save();message.textContent=added+'개 기록 가져오기 완료 · '+skipped+'개 형식 오류/이전 기록 제외';input.value='';renderDashboard()};
+ function classroomCSV(packets){const rows=[['학생 코드','완료 미션','시도','오류','1차시','2차시','3차시','4차시','기록 날짜'],...packets.map(p=>{let t=totals(p.missions);return [p.studentCode,t.done,t.attempts,t.errors,...lessonStats(p.missions).map(l=>l.done),new Date(p.exportedAt).toISOString()]})];downloadFile('CML-classroom-summary.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+ function studentDetail(p){let box=el('div');let t=totals(p.missions);box.append(metricBox([['완료',t.done+'/12'],['실행',t.attempts],['오류',t.errors]]));drawLessonMeters(box,lessonStats(p.missions));let table=el('table','record-table');for(let i=0;i<12;i++){let r=p.missions[i],tr=el('tr');tr.append(...[levels[i].name,r.completed?'완료':'미완료',r.attempts+'회',r.errors+' 오류',r.hints+'단계 힌트'].map(v=>el('td','',v)));table.append(tr)}let wrap=el('div','table-wrap');wrap.append(table);box.append(wrap,el('p','notice','교사의 실제 관찰, 학생 설명 및 루브릭을 함께 활용해 피드백하세요.'));modal(p.studentCode+' 학습 상세',box)}
+ function renderDashboard(){
+ dashboard.replaceChildren();const packets=Object.values(data.classroom).filter(p=>X.validatePacket(p)).sort((a,b)=>a.studentCode.localeCompare(b.studentCode)),n=packets.length,complete=packets.reduce((a,p)=>a+totals(p.missions).done,0);
+ let overview=recordPanel('학급 학습 현황',true);overview.append(metricBox([['가져온 학생',n+'명'],['평균 미션 완료율',n?Math.round(100*complete/(n*12))+'%':'—'],['전체 완료 미션',complete+'/'+n*12]]));dashboard.append(overview);if(!n){overview.append(el('div','empty-state','실제 학생 기록을 가져오면 학급 분석이 시작됩니다.'));return}
+ let lesson=recordPanel('차시별 완료 현황'),stats=lessons.map((l,i)=>({name:l.title,color:l.color,done:packets.reduce((sum,p)=>sum+lessonStats(p.missions)[i].done,0)}));drawLessonMeters(lesson,stats,n*3);dashboard.append(lesson);
+ let watch=recordPanel('관찰이 필요한 미션');let needs=levels.map((l,i)=>({name:l.name,total:packets.filter(p=>!p.missions[i].completed&&(p.missions[i].attempts>=3||p.missions[i].hints>=3)).length})).filter(a=>a.total).sort((a,b)=>b.total-a.total).slice(0,5);if(!needs.length)watch.append(el('div','empty-state','현재 확인된 추가 관찰 신호가 없어요.'));else needs.forEach(v=>{let row=el('div','rubric-row');row.append(el('strong','',v.name),el('span','student-alert',v.total+'명'));watch.append(row)});watch.append(el('p','mini-sub','미완료이며 실행 3회 이상 또는 힌트 3단계를 확인한 경우입니다. 이 지표는 지원 필요성을 살피는 참고 신호이며 평가 등급이 아닙니다.'));dashboard.append(watch);
+ let student=recordPanel('학생별 학습 기록',true),filters=el('div','filter-row'),search=el('input','search-students');search.placeholder='학생 코드 검색';search.setAttribute('aria-label','학생 코드 검색');filters.append(search,makeButton('학급 CSV 저장',()=>classroomCSV(packets)));student.append(filters);let tw=el('div','table-wrap'),table=el('table','record-table');tw.append(table);student.append(tw);dashboard.append(student);
+ function drawStudents(){table.replaceChildren();let head=el('tr');['학생 코드','미션 완료','실행','오류','관찰 신호','기록 갱신일',''].forEach(s=>head.append(el('th','',s)));table.append(head);for(const p of packets.filter(p=>p.studentCode.includes(search.value.toUpperCase()))){let t=totals(p.missions),signal=p.missions.some(r=>!r.completed&&(r.attempts>=3||r.hints>=3));let row=el('tr'),name=el('td'),button=el('button','',p.studentCode);button.onclick=()=>studentDetail(p);name.append(button);let progress=el('td'),prog=el('div','student-progress'),track=el('div','meter-track'),fill=el('i');fill.style.width=100*t.done/12+'%';track.append(fill);prog.append(track,el('span','',t.done+'/12'));progress.append(prog);let status=el('td');status.append(el('span',signal?'student-alert':'student-ok',signal?'확인 권장':'—'));let del=el('td'),d=el('button','delete-btn','제거');d.onclick=()=>{if(confirm(p.studentCode+' 기록을 이 브라우저에서 제거할까요?')){delete data.classroom[p.studentCode];save();renderDashboard()}};del.append(d);row.append(name,progress,el('td','',t.attempts),el('td','',t.errors),status,el('td','',new Date(p.exportedAt).toLocaleDateString('ko-KR')),del);table.append(row)}}
+ search.oninput=drawStudents;drawStudents();
+ let heat=recordPanel('미션별 진행 매트릭스',true),wrap=el('div','table-wrap'),heatmap=el('div','heatmap');heatmap.append(el('span','heat-head','학생 코드'),...Array.from({length:12},(_,i)=>el('span','heat-head',i+1)));for(const p of packets){heatmap.append(el('span','heat-code',p.studentCode));p.missions.forEach((r,i)=>{let c=el('span','heat-cell '+(r.completed?'done':r.attempts?'try':''),r.completed?'✓':r.attempts?'●':'·');c.title=levels[i].name+': '+(r.completed?'완료':r.attempts?'진행':'미시작');heatmap.append(c)})}wrap.append(heatmap);heat.append(el('p','mini-sub','✓ 완료 · ● 진행 중 · · 미시작'),wrap);dashboard.append(heat)
+ }renderDashboard();root.append(el('footer','','가져온 기록은 현재 브라우저에 저장됩니다. 민감한 학생 정보를 올리지 마세요.'))
+}
+$('navBuilder').onclick=openBuilder;$('navGrowth').onclick=openGrowth;$('navTeacher').onclick=openTeacher;
+$('openTools').onclick=()=>{let box=el('div','workspace-tools');for(const [t,fn] of [['미로 제작소',openBuilder],['성장 리포트',openGrowth],['교사용 대시보드',openTeacher]])box.append(makeButton(t,()=>{$('modal').close();fn()}));modal('학습 도구',box)};
+if(location.hash.startsWith('#maze=')){let decoded;try{decoded=X.decodeMaze(decodeURIComponent(location.hash.slice(6)))}catch{}if(decoded?.ok){draft={name:decoded.name,map:[...decoded.map]};openBuilder();toast('공유 미로를 불러왔어요. 저장하고 테스트하세요.')}else toast('공유 미로를 불러오지 못했어요.');try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+
+</script>
+<script id="cml-touch-feel-js">
+/* 만졌을 때의 느낌(Apple 스타일) · 추가한 부분
+   - 손가락이 닿는 순간 버튼에 .is-pressed 를 붙인다(떼기를 기다리지 않음).
+   - 누른 채로 버튼 밖(여유 10px)으로 밀면 눌림이 풀리고, 다시 들어오면 다시 눌린다.
+   - 스크롤이 시작되면(pointercancel) 바로 푼다. 실제 동작(click)은 원래 코드 그대로다.
+   - 팝업의 × 와 Esc 는 사라지는 움직임을 보여 준 뒤 닫는다. */
+(()=>{
+  const PAD=10;let pressed=null;
+  const release=()=>{if(pressed){pressed.classList.remove('is-pressed');pressed=null}};
+  document.addEventListener('pointerdown',e=>{
+    release();
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    const b=e.target&&e.target.closest?e.target.closest('button'):null;
+    if(!b||b.disabled)return;
+    pressed=b;b.classList.add('is-pressed');
+  },{passive:true,capture:true});
+  document.addEventListener('pointermove',e=>{
+    if(!pressed)return;
+    const r=pressed.getBoundingClientRect();
+    const inside=e.clientX>=r.left-PAD&&e.clientX<=r.right+PAD&&e.clientY>=r.top-PAD&&e.clientY<=r.bottom+PAD;
+    pressed.classList.toggle('is-pressed',inside);
+  },{passive:true,capture:true});
+  for(const t of ['pointerup','pointercancel','dragstart'])document.addEventListener(t,release,{passive:true,capture:true});
+  window.addEventListener('blur',release);
+  document.addEventListener('visibilitychange',release);
+
+  const dlg=document.getElementById('modal');
+  if(!dlg)return;
+  const closeSoftly=()=>{
+    if(!dlg.open||dlg.classList.contains('is-closing'))return;
+    dlg.classList.add('is-closing');
+    setTimeout(()=>{dlg.classList.remove('is-closing');if(dlg.open)dlg.close()},200);
+  };
+  dlg.addEventListener('close',()=>dlg.classList.remove('is-closing'));
+  dlg.addEventListener('cancel',e=>{e.preventDefault();closeSoftly()});
+  const x=document.getElementById('closeModal');
+  if(x)x.onclick=closeSoftly;
+})();
+</script>
+<script id="cml-bot-glide-js">
+/* 로봇 루미가 칸 사이를 스프링처럼 미끄러지게 · 추가한 부분
+   - 앱은 한 걸음마다 판을 새로 그린다. 그리기 직전·직후에 로봇 칸의 위치를 재서,
+     새 칸에 그려진 로봇을 이전 자리에서 출발시켜 스프링으로 끌어온다. 실행 로직은 그대로다.
+   - 이동은 튕김 없이(감쇠 1.0), 회전은 아주 살짝 살아 있게(감쇠 0.8). 반응 시간은 실행 속도에 맞춘다.
+   - 앞 걸음이 끝나기 전에 다음 걸음이 와도 지금 보이는 자리와 속도에서 이어 간다.
+   - 한 칸보다 멀리 옮겨지면(초기화·레슨 바꾸기) 미끄러지지 않고 바로 옮긴다.
+   - 벽에 부딪히면 그쪽으로 살짝 밀렸다가 돌아온다.
+   - '동작 줄이기' 설정이면 미끄러지지 않고 새 칸에서 살짝 나타나기만 한다.
+   - 이 스크립트와 cml-bot-glide 스타일을 지우면 원래대로 돌아간다. */
+(()=>{
+  if(typeof renderBoard!=='function')return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  // x·y·a: 쉬는 자리에서 벗어난 양(px·도), v*: 속도, target: 바라볼 각도(누적), T: 반응 시간(초)
+  const s={x:0,y:0,vx:0,vy:0,a:0,va:0,target:0,T:.34};
+  let raf=0,last=0;
+  const board=()=>document.getElementById('board');
+  const botOf=b=>b?b.querySelector('.bot'):null;
+  const cellPos=(b,bot)=>{const c=bot.parentElement.getBoundingClientRect(),r=b.getBoundingClientRect();return {x:c.left-r.left,y:c.top-r.top,w:c.width}};
+  const degOf=bot=>{const m=/rotate\((-?[\d.]+)deg\)/.exec(bot.style.transform||'');return m?Number(m[1]):0};
+  const response=()=>{const v=Number((document.getElementById('speed')||{}).value)||450;return Math.min(.42,Math.max(.14,v*.00075))};
+  const paint=()=>{const bot=botOf(board());if(bot)bot.style.transform=`translate(${s.x.toFixed(2)}px,${s.y.toFixed(2)}px) rotate(${(s.target+s.a).toFixed(2)}deg)`};
+  const still=()=>{s.x=s.y=s.vx=s.vy=s.a=s.va=0};
+  const tick=t=>{
+    raf=0;
+    const dt=last?Math.min(.05,(t-last)/1000):1/60;last=t;
+    const w=2*Math.PI/s.T,k=w*w,cMove=2*w,cTurn=2*.8*w,n=Math.max(1,Math.ceil(dt/.004)),h=dt/n;
+    for(let i=0;i<n;i++){
+      s.vx+=(-k*s.x-cMove*s.vx)*h;s.x+=s.vx*h;
+      s.vy+=(-k*s.y-cMove*s.vy)*h;s.y+=s.vy*h;
+      s.va+=(-k*s.a-cTurn*s.va)*h;s.a+=s.va*h;
+    }
+    if(Math.abs(s.x)<.2&&Math.abs(s.y)<.2&&Math.abs(s.a)<.1&&Math.abs(s.vx)<3&&Math.abs(s.vy)<3&&Math.abs(s.va)<2){still();paint();last=0;return}
+    paint();raf=requestAnimationFrame(tick);
+  };
+  const kick=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}};
+  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}last=0};
+
+  const origRender=renderBoard;
+  renderBoard=function(){
+    let before=null;
+    try{const b=board(),bot=botOf(b);if(bot)before={...cellPos(b,bot),n:b.children.length,cols:b.style.getPropertyValue('--cols')}}catch(e){before=null}
+    const out=origRender.apply(this,arguments);
+    try{
+      const b=board(),bot=botOf(b);
+      if(!bot){still();stop();return out}
+      const now=cellPos(b,bot),deg=degOf(bot);
+      const dx=before?before.x-now.x:0,dy=before?before.y-now.y:0;
+      const sameBoard=!!before&&before.n===b.children.length&&before.cols===b.style.getPropertyValue('--cols');
+      const oneStep=sameBoard&&Math.abs(dx)+Math.abs(dy)<=(now.w||1)*1.6;
+      const diff=((deg-s.target)%360+540)%360-180;
+      if(reduce.matches||!oneStep){
+        const changed=Math.abs(dx)+Math.abs(dy)>.5||Math.abs(diff)>.5;
+        still();stop();s.target=deg;paint();
+        if(reduce.matches&&oneStep&&changed&&bot.animate)bot.animate([{opacity:.35},{opacity:1}],{duration:160,easing:'ease-out'});
+        return out;
+      }
+      s.T=response();
+      s.x+=dx;s.y+=dy;            // 지금 보이는 자리에서 출발
+      s.a-=diff;s.target+=diff;   // 보이는 각도는 그대로 두고, 목표만 짧은 쪽으로
+      paint();
+      if(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.a)+Math.abs(s.vx)+Math.abs(s.vy)+Math.abs(s.va)>.01)kick();
+    }catch(e){still();stop()}
+    return out;
+  };
+
+  if(typeof finishAttempt==='function'){
+    const origFinish=finishAttempt;
+    finishAttempt=function(){
+      let already=false;try{already=typeof finished!=='undefined'&&finished}catch(e){}
+      const out=origFinish.apply(this,arguments);
+      try{
+        const err=(typeof traceResult!=='undefined'&&traceResult&&traceResult.error)||'';
+        const bot=botOf(board());
+        if(!already&&bot&&!reduce.matches&&/앞에 벽이 있어요/.test(err)){
+          const th=s.target*Math.PI/180,p=bot.parentElement.getBoundingClientRect().width||50;
+          s.T=.32;s.vx+=Math.sin(th)*p*8;s.vy-=Math.cos(th)*p*8;kick();
+        }
+      }catch(e){}
+      return out;
+    };
+  }
+})();
+</script>
+</body>
+</html>
