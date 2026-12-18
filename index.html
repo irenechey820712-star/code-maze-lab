@@ -89,6 +89,27 @@ dialog.is-closing::backdrop{animation:cml-fade-out .2s ease-in forwards}
 /* 로봇 루미가 칸 사이를 스프링처럼 미끄러지게 · 추가한 부분(움직임은 아래 cml-bot-glide-js 가 맡는다) */
 #board .bot{transition:none}
 </style>
+<style id="cml-stuck-help">
+/* 막혔을 때 다음 단계 안내 · 추가한 부분(움직임과 연결은 아래 cml-stuck-help-js 가 맡는다)
+   실행이 실패하면 실패 안내 바로 아래에 '막혔나요?' 버튼 줄이 부드럽게 펼쳐진다. */
+.cml-stuck{display:grid;grid-template-rows:0fr;opacity:0;margin:0 16px;transition:grid-template-rows .45s var(--cml-spring,cubic-bezier(.22,1,.36,1)),opacity .25s ease-out,margin-top .45s var(--cml-spring,cubic-bezier(.22,1,.36,1))}
+.cml-stuck.show{grid-template-rows:1fr;opacity:1;margin-top:8px}
+.cml-stuck-in{overflow:hidden;min-height:0}
+.cml-stuck-box{padding:4px 3px 5px}
+.cml-stuck-title{font-size:.78rem;font-weight:700;color:#8a3b58;margin:0 0 7px 2px}
+.cml-stuck-row{display:flex;flex-wrap:wrap;gap:7px}
+.cml-stuck-row button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;font-size:.8rem}
+.cml-stuck-row b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fbe3ea;color:#b83660;font-size:.7rem;font-weight:800;flex:none}
+@keyframes cml-attn{0%{box-shadow:0 0 0 0 #4562df66}70%{box-shadow:0 0 0 7px #4562df00}100%{box-shadow:0 0 0 0 #4562df00}}
+@keyframes cml-attn-hint{0%{box-shadow:0 0 0 0 #e0a43a80}70%{box-shadow:0 0 0 9px #e0a43a00}100%{box-shadow:0 0 0 0 #e0a43a00}}
+.cml-attn{animation:cml-attn .9s ease-out 2}
+.cml-attn-hint{animation:cml-attn-hint .9s ease-out 2}
+@media(max-width:600px){.cml-stuck{margin:0 10px}}
+@media (prefers-reduced-motion:reduce){
+  .cml-stuck{transition:opacity .2s ease-out}
+  .cml-attn,.cml-attn-hint{animation:none;outline:3px solid #f0b145;outline-offset:2px}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -553,6 +574,63 @@ if(location.hash.startsWith('#maze=')){let decoded;try{decoded=X.decodeMaze(deco
       return out;
     };
   }
+})();
+</script>
+<script id="cml-stuck-help-js">
+/* 막혔을 때 다음 단계 안내 · 추가한 부분
+   - 실행이 성공하지 못하고 끝나면 실패 안내 아래에 버튼 세 개를 펼친다. 답을 덜 알려 주는 것부터:
+     ① 한 줄씩 따라가기(한 단계 실행) ② 루미에게 진단받기(코드 진단) ③ 힌트 보기(힌트 카드로 이동해 다음 힌트)
+   - 앱에 이미 있는 기능을 바로 이어 줄 뿐이고, 실행·채점·기록 방식은 그대로다.
+   - 새로 실행하거나, 초기화하거나, 미션을 바꾸거나, 성공하면 접힌다. 한 줄씩 따라가는 동안에는 그대로 둔다.
+   - 이 스크립트와 cml-stuck-help 스타일을 지우면 원래대로 돌아간다. */
+(()=>{
+  const $id=id=>document.getElementById(id);
+  const bar=$id('statusBar');
+  if(!bar||typeof finishAttempt!=='function')return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const box=document.createElement('div');
+  box.className='cml-stuck';box.id='cmlStuck';box.setAttribute('role','group');box.setAttribute('aria-label','막혔을 때 차례대로 해 볼 것');box.inert=true;
+  box.innerHTML='<div class="cml-stuck-in"><div class="cml-stuck-box"><p class="cml-stuck-title">막혔나요? 차례대로 해 보세요</p><div class="cml-stuck-row">'
+    +'<button type="button" class="outline-btn" data-act="step"><b>1</b>한 줄씩 따라가기</button>'
+    +'<button type="button" class="outline-btn" data-act="coach"><b>2</b>루미에게 진단받기</button>'
+    +'<button type="button" class="outline-btn" data-act="hint"><b>3</b><span>힌트 1 보기</span></button>'
+    +'</div></div></div>';
+  bar.insertAdjacentElement('afterend',box);
+  const hintLabel=box.querySelector('[data-act="hint"] span');
+  const attn=(el,cls)=>{if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),1900)};
+  const syncHint=()=>{const t=(($id('hintButton')||{}).textContent||'').trim();hintLabel.textContent=/처음부터/.test(t)?'힌트 다시 보기':(t||'힌트 보기')};
+  const show=()=>{syncHint();box.inert=false;box.classList.add('show')};
+  const hide=()=>{box.classList.remove('show');box.inert=true};
+
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;
+    const act=b.dataset.act;
+    if(act==='step'){
+      const st=$id('step');if(!st||st.disabled)return;
+      st.click();attn(st,'cml-attn');
+      if(typeof toast==='function')toast('▷ 한 단계를 누를 때마다 한 줄씩 움직여요. 어디서 어긋나는지 보세요.');
+    }else if(act==='coach'){
+      const c=$id('coachOpen');if(c)c.click();
+    }else if(act==='hint'){
+      const hb=$id('hintButton'),card=hb&&hb.closest('.support-card');
+      if(hb&&!/처음부터/.test(hb.textContent))hb.click();
+      syncHint();
+      if(card){card.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'center'});attn(card,'cml-attn-hint')}
+    }
+  });
+
+  // 실행이 끝났을 때: 성공하지 못했으면 펼치고, 성공했으면 접는다.
+  const origFinish=finishAttempt;
+  finishAttempt=function(){
+    const out=origFinish.apply(this,arguments);
+    try{(typeof traceResult!=='undefined'&&traceResult&&!traceResult.success)?show():hide()}catch(e){}
+    return out;
+  };
+  // 초기화·미션 바꾸기(resetScene)와 새 실행 시작 때 접는다.
+  if(typeof resetScene==='function'){const o=resetScene;resetScene=function(){hide();return o.apply(this,arguments)}}
+  document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#run')){try{if(!running)hide()}catch(err){}}},true);
+  // 힌트 단계가 바뀌면 버튼 글자도 맞춘다.
+  if(typeof updateHint==='function'){const o=updateHint;updateHint=function(){const r=o.apply(this,arguments);try{syncHint()}catch(e){}return r}}
 })();
 </script>
 </body>
