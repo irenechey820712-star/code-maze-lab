@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코딩 배우기 1 종이 활동지</title>
+<meta name="claude:search" content="iPad가 모자라거나 인터넷이 끊겼을 때 쓰는 인쇄용 코딩 수업 묶음입니다. 2인 1대 짝 코딩 역할 카드와 기록표, 종이 위 격자 판에서 코드를 손으로 따라가는 언플러그드 활동지 4장(명령, 함수, for 반복문, 조건문), 오려 쓰는 로봇 말, 교사용 정답이 들어 있습니다.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151c);--ink:light-dark(#172c40,#e9edf4);--line:light-dark(#dde2ea,#2a313d);
+--c0:#172c40;--c1:#2563eb;--c2:#7c3aed;--c3:#a45430;--c4:#db2777}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0}
+.mono,code{font-family:"JetBrains Mono",Consolas,"Noto Sans KR",monospace}
+.scroll{overflow-x:auto}
+nav.bar{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav.bar .scroll{display:flex;gap:6px;padding:10px max(16px,4vw);max-width:1240px;margin:0 auto}
+nav.bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);min-height:40px}
+nav.bar a:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+@media(min-width:900px){nav.bar{position:sticky;top:0}}
+
+.page{--c:var(--c0);background:#fff;color:#172c40;width:min(calc(100% - 32px),210mm);margin:24px auto;padding:clamp(16px,4vw,12mm);border:1px solid var(--line);border-radius:6px;font-size:14.5px;line-height:1.55}
+.page p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 18px;flex-wrap:wrap;border-bottom:3px solid var(--c);padding-bottom:8px;margin-bottom:10px}
+.top span{display:block;font-weight:700;color:var(--c);font-size:14px}
+.top h2{font-size:30px}
+.top .who{font-size:14px}
+.sub{color:#4a5466;margin-bottom:10px}
+.ln{display:inline-block;width:24mm;border-bottom:1.4px solid #172c40;height:1.1em;vertical-align:-3px;margin:0 3px}
+.ln.s{width:12mm}.ln.w{width:40mm}
+.dirs{letter-spacing:6px;font-weight:700;white-space:nowrap}
+.act{margin-top:12px}
+.act h3{font-size:21px;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.act h3 span{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:2px 10px}
+.how{color:#3a4352;margin-bottom:8px}
+.pair{display:flex;flex-wrap:wrap;gap:6mm;align-items:flex-start}
+.pair>*{flex:0 1 auto}
+.qs{margin:9px 0 0;padding-left:1.4em}
+.qs li{margin-bottom:6px}
+.lab{display:block;font-size:13px;font-weight:700;color:var(--c);margin-bottom:3px}
+
+.bd{--cell:min(11mm,10vw);display:inline-grid;grid-template-columns:5mm repeat(var(--cols),var(--cell));grid-template-rows:5mm;grid-auto-rows:var(--cell)}
+.bd i{font-style:normal}
+.bd .lb{display:grid;place-items:center;color:#566074;font-weight:700;font-size:13px}
+.bd .c{border:1px solid #7d879a;margin:0 -1px -1px 0;background:#fff;display:grid;place-items:center;position:relative}
+.bd .c.v{background:#c3cad6;border-color:#a9b2c1}
+.bd .c.q{border-style:dashed;font:400 20px "Jua",sans-serif;color:#566074}
+.bd svg{width:70%;height:70%}
+.bd .bot{position:absolute;inset:0;margin:auto;width:78%;height:78%}
+
+ol.code{margin:0;padding:6px 12px 6px 36px;background:#f5f7fb;border:1px solid #d6dbe6;border-radius:8px;font:500 13px/1.5 "JetBrains Mono",Consolas,"Noto Sans KR",monospace;color:#172c40}
+ol.code li{white-space:pre;padding-left:4px}
+ol.code li::marker{color:#8a93a3}
+.kw{color:var(--c);font-weight:700}
+.cs{display:flex;flex-wrap:wrap;gap:4mm;align-items:flex-start}
+.lines p{height:7.5mm;border-bottom:1px dotted #8a94a6;font:500 13px "JetBrains Mono",Consolas,monospace;display:flex;align-items:flex-end;padding:0 4px 3px}
+.lines p.in{padding-left:9mm}
+.wr{display:flex;flex-wrap:wrap;gap:5mm;flex:1 1 70mm}
+.wr>div{flex:1 1 60mm}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid #b8c0cc;padding:5px 7px;text-align:center;vertical-align:middle}
+th{background:#f3f5fa;font-weight:700}
+td.l,th.l{text-align:left;white-space:nowrap}
+.dice td{height:8.5mm}
+.rec td{height:9mm}
+
+.lead{font-size:15.5px;margin:4px 0 12px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sit{border:1.5px solid #d6dbe6;border-radius:12px;padding:11px 13px}
+.sit p:first-child{color:#566074;font-weight:700;font-size:13.5px}
+.sit h3{font-size:22px;margin:4px 0 6px;color:var(--k)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 14px;border:1.5px solid #d6dbe6;border-radius:12px;overflow:hidden}
+.steps div{padding:9px 11px;border-right:1.5px solid #d6dbe6;font-size:13.5px}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-size:15px}
+.steps b small{font-weight:500;color:#566074;font-size:13px;margin-left:4px}
+.page h2.sec{font-size:21px;margin:12px 0 6px}
+ul.tight{margin:0;padding-left:1.2em}
+ul.tight li{margin-bottom:4px}
+.note{background:#f3f5fa;border-radius:10px;padding:9px 12px;font-size:13.5px;color:#3a4352;margin-top:10px}
+
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm;margin:8px 0 12px}
+.role{border:1.8px dashed #8a94a6;border-radius:4px;padding:12px 14px}
+.role h3{font-size:34px;color:var(--k)}
+.role>p:nth-child(2){font-weight:700;color:#566074;margin-bottom:6px}
+.role ul{margin:0 0 8px;padding-left:1.2em}
+.role .say{background:#f3f5fa;border-radius:8px;padding:7px 10px;font-size:13.5px}
+.rules{display:grid;gap:7px;margin-bottom:12px}
+.rules div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border-bottom:1px solid #e3e7ee;padding-bottom:6px}
+.rules b{color:var(--c)}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.legend i{width:9mm;height:9mm;border:1px solid #7d879a;display:grid;place-items:center;background:#fff;position:relative;flex:none}
+.legend i.v{background:#c3cad6;border-color:#a9b2c1}
+.legend svg{width:75%;height:75%}
+.cmd td{text-align:left;vertical-align:top}
+.cmd td:first-child{font-family:"JetBrains Mono",Consolas,monospace;font-weight:700;white-space:nowrap}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.boxes>div{border:1.5px solid #d6dbe6;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.boxes h3{font-size:19px;margin-bottom:4px}
+.boxes ol{margin:0;padding-left:1.3em}
+.tokens{display:flex;flex-wrap:wrap;gap:0;margin-top:6px}
+.tokens i{width:13mm;height:13mm;border:1px dashed #8a94a6;margin:0 -1px -1px 0;display:grid;place-items:center}
+.tokens svg{width:10mm;height:10mm}
+
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ans>div{--c:var(--k);border:1.5px solid #d6dbe6;border-top:4px solid var(--k);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.5}
+.ans h3{font-size:19px;margin-bottom:4px}
+.ans p{margin-bottom:5px}
+.ans b.k{color:var(--k)}
+.ans ol.code{font-size:12.5px;line-height:1.4;padding:4px 8px 4px 30px;margin:3px 0 6px}
+.ans .seq{font:500 12.5px/1.5 "JetBrains Mono",Consolas,monospace;background:#f5f7fb;border-radius:6px;padding:4px 8px;margin:3px 0 6px}
+
+@media(max-width:700px){.cols3,.steps,.roles,.boxes,.ans{grid-template-columns:minmax(0,1fr)}.steps div{border-right:0;border-bottom:1.5px solid #d6dbe6}}
+@page{size:A4 portrait;margin:0}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff}
+  .noprint{display:none!important}
+  .page{width:210mm;height:297mm;margin:0;padding:11mm 12mm;border:0;border-radius:0;break-after:page;overflow:hidden}
+  .bd{--cell:11mm}
+}
+
+/* Code Maze Lab — original editorial design system */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f4f2ec;--ink:#172c40;--soft:#536574;--line:#d5dcd9;--c0:#263e50;--c1:#285b97;--c2:#6d5192;--c3:#a45430;--c4:#27725f;--gem:#7857aa;--paper:#fff;--pink:#d97f8a}
+body{font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);font-weight:400}
+h1,h2,h3,td.ch,.intro>header b{font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;letter-spacing:-.055em;line-height:1.2}
+code,pre,.mono,ol.code{font-family:"JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace}
+nav.bar{background:#172c40;color:white;border:0;position:sticky;top:0}
+nav.bar .scroll{align-items:center}
+nav.bar a{border:1px solid #516574;color:#fff;border-radius:5px;font-size:12px;min-height:34px;padding:7px 12px}
+nav.bar a:hover,nav.bar a:focus-visible{background:#fff;color:#172c40}
+.brand{font-size:13px;letter-spacing:.035em;font-weight:800;white-space:nowrap;padding-right:12px;flex:none}
+.print-action{font:inherit;font-size:12px;font-weight:800;white-space:nowrap;background:#e4f2e9;color:#172c40;border:0;padding:9px 14px;border-radius:5px;cursor:pointer;flex:none}
+.edition{display:flex;align-items:center;gap:9px;margin:0 0 8px;color:#40566b;font-weight:800;letter-spacing:.045em;font-size:10.5px}
+.edition:before{content:"";width:20px;height:9px;background:linear-gradient(90deg,#285b97 0 25%,#6d5192 25% 50%,#c77548 50% 75%,#27725f 75%);display:inline-block}
+.primm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:8px 0 12px}
+.primm div{background:#edf1ef;border-top:3px solid var(--pc);padding:5px 7px;line-height:1.3}
+.primm b{display:block;font-size:10px;color:#172c40;letter-spacing:.025em}
+.primm span{font-size:10.5px;color:#40566b}
+.thinkline{border-left:3px solid var(--c);background:#f2f4f1;padding:4px 8px;font-size:12px;line-height:1.4;margin:7px 0}
+.thinkline b{color:var(--c);font-size:10px;letter-spacing:.025em;display:inline-block;margin-right:7px}
+.thinkline .ln{width:35mm}
+.note,.stuck,.pre{background:#f2f4f1}
+@media print{html,body{background:white}.edition{font-size:9.5px;margin-bottom:5px}.primm{margin:5px 0 7px}.primm div{padding:4px 6px}.thinkline{font-size:11px;margin:4px 0}}
+
+.page{background:#fff;color:#172c40;border:1px solid #d5dcd9;border-radius:4px;box-shadow:0 5px 18px #172c4010}
+.top{border-bottom:2px solid var(--c);padding:4px 0 9px;position:relative}
+.top>div:first-child{position:relative;padding-right:12mm}
+.top>div:first-child:after{content:"";position:absolute;right:0;top:3px;width:10mm;height:10mm;background:conic-gradient(var(--c) 0 25%,transparent 0 50%,color-mix(in srgb,var(--c) 35%,white) 0 75%,transparent 0);border-radius:50%;pointer-events:none}
+.top h2{font-size:26px;color:#172c40}
+.top span{font-size:11px;letter-spacing:.02em}
+.page h2.sec{font-size:19px;border-left:4px solid var(--c);padding-left:8px}
+.act h3{font-size:18px;letter-spacing:-.036em}
+.act h3 span{font-size:10.5px;border-radius:3px;padding:4px 7px;letter-spacing:0;white-space:nowrap}
+.act h3{padding-bottom:4px;border-bottom:1px solid #d5dcd9}
+.how,.sub{color:#40566b}
+.bd .lb{color:#536574}
+.bd .c{border-color:#97a7ad}
+.bd .c.v,.legend i.v{background:repeating-linear-gradient(135deg,#d5deda 0 1.4px,#f2f5f2 1.4px 5px);border-color:#a7b5b2}
+ol.code{background:#f1f4f1;border:1px solid #d5dcd9;border-left:3px solid var(--c);border-radius:2px;color:#172c40}
+.lab{font-size:11px;letter-spacing:.025em}
+th{background:#e8efec}
+th,td{border-color:#becac8}
+.sit,.role,.boxes>div,.ans>div,.steps,.note,.tree,.fns{border-radius:3px}
+.sit{border:0;border-top:4px solid var(--k);background:color-mix(in srgb,var(--k) 8%,white)}
+.sit h3{font-size:18px}.sit p:first-child{font-size:11.5px}
+.role{border:1px dashed #91a1a4;border-top:6px solid var(--k);background:color-mix(in srgb,var(--k) 6%,white)}
+.role h3{font-size:26px}
+.role .say{background:#fff;border-radius:3px;border-left:3px solid var(--k)}
+.steps{border:1px solid #d5dcd9;background:#f5f6f3}
+.ans>div{border:1px solid #d5dcd9;border-top:4px solid var(--k)}
+.ans h3,.boxes h3{font-size:17px}
+.note{border-left:3px solid var(--c);background:#f1f4f1}
+@media print{
+.page{box-shadow:none;border:0;border-radius:0;padding:9mm 11mm}
+.top{padding-top:0;margin-bottom:7px;padding-bottom:7px}
+.top h2{font-size:24px}
+.page{font-size:13.5px;line-height:1.45}
+.act{margin-top:9px}.act h3{margin-bottom:3px;font-size:17px}
+.how{margin-bottom:6px}
+.pair{gap:4mm}.cs{gap:3mm}
+.qs{margin-top:6px}.qs li{margin-bottom:4px}
+ol.code{font-size:12px;line-height:1.43;padding-top:5px;padding-bottom:5px}
+.page h2.sec{margin:10px 0 5px}
+.ans>div{font-size:12.8px;line-height:1.43;padding:7px 10px}
+.ans ol.code{font-size:11.5px;line-height:1.35}
+}
+@media print{.page{height:auto;min-height:297mm;overflow:visible}.page:last-of-type{break-after:auto}.act,.ans>div{break-inside:avoid}.page .scroll{overflow:visible}}
+
+/* Summer Studio · pastel colour variant; no learning-content or layout changes */
+:root,:root[data-theme=dark],:root[data-theme=light]{
+  --bg:#fff5ed;--ink:#26374b;--soft:#526477;--line:#d7d8da;--c0:#395d71;
+  --c1:#246388;--c2:#75529b;--c3:#a34d42;--c4:#33704f;
+  --sky:#a2d9ef;--lilac:#d8c2ef;--peach:#ffc0a6;--mint:#bfe4bb;
+  --rose:#f5b7c8;--sun:#f8e5a1;--pink:#dc778d;--paper:#fffdf9;
+}
+body{color:var(--ink)}
+nav.bar{background:#d4edfa;border-bottom:1px solid #99c4db;color:#26374b}
+nav.bar a{background:#fffdf9;color:#26374b;border:1px solid #accbdb}
+nav.bar a:hover,nav.bar a:focus-visible{background:#f5b7c8;color:#26374b}
+.print-action{background:#f8e5a1;color:#26374b}
+.edition{color:#395d71}
+.edition:before{background:linear-gradient(90deg,#a2d9ef 0 25%,#d8c2ef 25% 50%,#ffc0a6 50% 75%,#bfe4bb 75%);height:10px;width:24px}
+.guide,.page,.card{border-color:#d5d9d5;background:#fffdfb;box-shadow:0 4px 14px #395d7110}
+.guide h1,.guide h2,.lesson>h2,.top h2,.card h3{color:#26374b}
+.guide table{border-top-color:#246388}
+.guide th,th{background:#e1eff7}
+.flow li:nth-child(1){background:#d7edf8;border-color:#246388}
+.flow li:nth-child(2){background:#ecdef8;border-color:#75529b}
+.flow li:nth-child(3){background:#ffe2d4;border-color:#a34d42}
+.flow li:nth-child(4){background:#e2f2dd;border-color:#33704f}
+.flow b span{background:#26374b;color:#fff}
+.primm div:nth-child(1){background:#d7edf8;border-top-color:#246388}
+.primm div:nth-child(2){background:#e2f2dd;border-top-color:#33704f}
+.primm div:nth-child(3){background:#ecdef8;border-top-color:#75529b}
+.primm div:nth-child(4){background:#ffe2d4;border-top-color:#a34d42}
+.primm div:nth-child(5){background:#fcf0c6;border-top-color:#99691f}
+[style*="--c:var(--c1)"],[style*="--k:var(--c1)"],[style*="--c:var(--c1)"] .card{--pastel:#a2d9ef;--wash:#e1f3fa}
+[style*="--c:var(--c2)"],[style*="--k:var(--c2)"]{--pastel:#d8c2ef;--wash:#f0e7fa}
+[style*="--c:var(--c3)"],[style*="--k:var(--c3)"]{--pastel:#ffc0a6;--wash:#ffeadf}
+[style*="--c:var(--c4)"],[style*="--k:var(--c4)"]{--pastel:#bfe4bb;--wash:#e7f5e2}
+.card>header{background:var(--pastel,#d4edfa);color:#26374b;border-top-color:var(--c)}
+.adv>header{background:var(--wash,#e1f3fa);color:#26374b;border-bottom-color:var(--pastel,#a2d9ef)}
+.intro>header{background:var(--pastel,#d4edfa);color:#26374b}
+.intro>header:after{border-color:#fff9;box-shadow:0 0 0 8px #fff3}
+.intro>header i,.intro>header span{opacity:1}
+.card .pre{background:var(--wash,#e1f3fa);border-left-color:var(--c)}
+.card>footer{background:#f7f0e5;color:#26374b}
+.stuck,.intro pre,.chip{background:#fbf2dc;border-color:#e1d9c7}
+.goal,.hint{border-color:#d5d9d5}
+.thinkline{background:var(--wash,#e1f3fa);border-left-color:var(--c)}
+.top{border-bottom-color:var(--c)}
+.top>div:first-child:after{background:conic-gradient(var(--pastel,#a2d9ef) 0 25%,transparent 0 50%,#f5b7c8 0 75%,transparent 0);border:1px solid #dbcfc4}
+.act h3 span{background:var(--pastel,#a2d9ef);color:#26374b}
+.sit,.role{background:var(--wash,#e1f3fa);border-top-color:var(--k)}
+.role .say{background:#fffdf9}
+.steps{background:#fff9e9}
+.steps div:nth-child(1){background:#e1f3fa}
+.steps div:nth-child(2){background:#f0e7fa}
+.steps div:nth-child(3){background:#ffeadf}
+.steps div:nth-child(4){background:#e7f5e2}
+.note,.tree,.fns{background:#fcf2d9}
+.boxes>div:nth-child(1){background:#e1f3fa}.boxes>div:nth-child(2){background:#f0e7fa}
+.boxes>div:nth-child(3){background:#ffeadf}.boxes>div:nth-child(4){background:#e7f5e2}
+ol.code{background:#f7f4ee;border-color:#d9dcd7;border-left-color:var(--c)}
+.bd .c{background:#fffdfb;border-color:#9eacb5}
+.bd .c.v,.legend i.v{background:repeating-linear-gradient(135deg,#b9d4d8 0 2px,#e8f3f2 2px 6px);border-color:#9eacb5}
+.bd .c.q{background:#fcf0c6}
+.ans>div{background:var(--wash,#fffdf9);border-color:#d7d8da;border-top-color:var(--k)}
+.ans ol.code,.ans .seq{background:#fffdf9}
+@media print{
+  html,body,.guide,.page,.card{background:#fff!important;box-shadow:none}
+  .card>header,.intro>header,.adv>header,.primm div,.sit,.role,.act h3 span,.thinkline{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+</style>
+</head>
+<body>
+<nav class="bar noprint" aria-label="쪽 바로 가기"><div class="scroll"><span class="brand">CODE MAZE LAB</span><button class="print-action" onclick="window.print()">인쇄 / PDF 저장</button>
+  <a href="#plan">교사용 안내</a><a href="#pair">짝 코딩</a><a href="#rules">규칙·로봇 말</a>
+  <a href="#w1">활동지 1 명령</a><a href="#w2">활동지 2 함수</a><a href="#w3">활동지 3 반복문</a><a href="#w4">활동지 4 조건문</a><a href="#key">정답</a>
+</div></nav>
+
+<!-- 1쪽: 교사용 안내 -->
+<section class="page" id="plan">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>교사용 · 1쪽</span><h2>기기가 모자라거나 인터넷이 끊겼을 때</h2></div></div>
+  <p class="lead">미션 카드 수업을 멈추지 않고 이어 가는 두 가지 방법입니다. 장애가 난 날에는 인쇄도 어려울 수 있으니 이 묶음(8쪽)을 미리 뽑아 두세요.</p>
+  <div class="cols3">
+    <div class="sit" style="--k:var(--c1)"><p>iPad가 학생 수보다 적어요</p><h3>2인 1대 짝 코딩</h3><p>역할 카드(2쪽)를 나눠 주고, 미션 카드 한 장마다 역할을 바꿉니다. 미션 카드는 그대로 씁니다.</p></div>
+    <div class="sit" style="--k:var(--c4)"><p>앱이 안 열리거나 인터넷이 끊겼어요</p><h3>종이 활동지</h3><p>그 차시 활동지(4~7쪽)를 짝과 함께 풉니다. 규칙과 로봇 말은 3쪽에 있습니다.</p></div>
+    <div class="sit" style="--k:var(--c3)"><p>일부 기기만 돼요</p><h3>둘을 섞어서</h3><p>되는 기기는 짝 코딩, 나머지 짝은 종이 활동지로 시작하고 20분쯤 뒤 서로 바꿉니다.</p></div>
+  </div>
+  <h2 class="sec">PRIMM · 사고의 흐름</h2><div class="primm" aria-label="PRIMM 학습 방법"><div style="--pc:#285b97"><b>P · Predict</b><span>먼저 예측</span></div><div style="--pc:#27725f"><b>R · Run</b><span>실행·추적</span></div><div style="--pc:#6d5192"><b>I · Investigate</b><span>근거 분석</span></div><div style="--pc:#a45430"><b>M · Modify</b><span>고쳐 보기</span></div><div style="--pc:#263e50"><b>M · Make</b><span>새로 설계</span></div></div><h2 class="sec">종이 활동 45분 흐름</h2>
+  <div class="steps">
+    <div><b>도입<small>5분</small></b>사람 로봇 놀이로 명령과 규칙 익히기 (3쪽)</div>
+    <div><b>활동 1<small>15분</small></b>코드 따라가기. 한 명은 읽고, 한 명은 로봇 말을 움직여요.</div>
+    <div><b>활동 2<small>15분</small></b>고치기·만들기. 역할을 바꿔서 해요.</div>
+    <div><b>정리<small>10분</small></b>짝끼리 답 맞춰 보기, '앱이 되면 확인할 것' 한 줄 쓰기</div>
+  </div>
+  <h2 class="sec">활동지 한눈에 보기</h2>
+  <div class="scroll"><table>
+    <thead><tr><th class="l">활동지</th><th class="l">개념</th><th class="l">활동 1</th><th class="l">활동 2</th><th>이어지는 미션 카드</th></tr></thead>
+    <tbody>
+      <tr><td class="l">1 명령</td><td class="l">위에서 아래로 차례대로</td><td class="l">코드 따라가기</td><td class="l">버그 찾기</td><td>1차시</td></tr>
+      <tr><td class="l">2 함수</td><td class="l">묶어서 이름 붙이고 부르기</td><td class="l">함수 따라가기</td><td class="l">내 함수 만들기</td><td>2차시</td></tr>
+      <tr><td class="l">3 for 반복문</td><td class="l">정한 횟수만큼 되풀이</td><td class="l">반복 따라가기</td><td class="l">반복문으로 바꾸기</td><td>3차시</td></tr>
+      <tr><td class="l">4 조건문</td><td class="l">살펴보고 정하기</td><td class="l">주사위 판 따라가기</td><td class="l">else 따라가기</td><td>4차시</td></tr>
+    </tbody>
+  </table></div>
+  <h2 class="sec">수업 전에 확인할 것</h2>
+  <ul class="tight">
+    <li>이 묶음 인쇄: 활동지는 짝마다 1장, 역할 카드와 로봇 말은 짝마다 1벌</li>
+    <li>'코딩 배우기 1'을 미리 내려받아 두고, 비행기 모드에서도 열리는지 한 번 확인하기</li>
+    <li>준비물: 연필, 색연필(켠 스위치 칠하기), 가위(로봇 말), 주사위(활동지 4, 없으면 짝이 정해요)</li>
+    <li>정답은 8쪽(교사용)입니다. 활동지를 나눠 줄 때 8쪽은 빼 주세요.</li>
+  </ul>
+  <p class="note">활동지의 판은 이 활동지를 위해 새로 만든 것으로, 앱 속 퍼즐 판과 다릅니다. 개념만 같은 차시의 미션 카드에 맞췄습니다. 판과 정답은 3쪽 규칙대로 코드를 한 줄씩 실행하는 프로그램으로 확인했습니다.</p>
+<p class="note" style="font-size:10.5px">학습 설계 참고: <a href="https://static.raspberrypi.org/files/curriculum/quickreads/11-Pedagogy_Summary_PRIMM_V4_2023.pdf">PRIMM (Raspberry Pi Foundation)</a> · <a href="https://pz.harvard.edu/thinking-routines">Visible Thinking (Project Zero)</a>. 원본 활동을 바탕으로 독자적으로 편집했습니다.</p></section>
+
+<!-- 2쪽: 짝 코딩 -->
+<section class="page" id="pair" style="--c:var(--c1)">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>학생용 · 2쪽</span><h2>짝 코딩: iPad 한 대를 둘이서</h2></div><p class="who">짝 이름 <i class="ln"></i><i class="ln"></i></p></div>
+  <p class="sub">한 사람은 손, 한 사람은 눈과 입이 되어 함께 풀어요. 역할 카드를 점선대로 잘라 책상 위에 두세요.</p>
+  <div class="roles">
+    <div class="role" style="--k:var(--c1)">
+      <h3>드라이버</h3><p>iPad를 만지는 사람</p>
+      <ul><li>코드를 입력하고 실행해요.</li><li>쓰면서 무엇을 쓰는지 소리 내어 말해요.</li><li>내비게이터와 생각이 다르면 실행하기 전에 물어봐요.</li></ul>
+      <p class="say">이렇게 말해요: "지금 moveForward()를 쓸게." "여기서 왜 돌아야 해?"</p>
+    </div>
+    <div class="role" style="--k:var(--c4)">
+      <h3>내비게이터</h3><p>함께 생각하는 사람</p>
+      <ul><li>미션 카드를 읽고 다음에 쓸 줄을 말해 줘요.</li><li>실행하기 전에 예측을 말해요.</li><li>빠진 줄과 오타를 찾아요. iPad는 만지지 않아요.</li></ul>
+      <p class="say">이렇게 말해요: "Byte가 보석까지 갈 거야." "3번째 줄을 다시 보자."</p>
+    </div>
+  </div>
+  <div class="rules">
+    <div><b>바꾸기</b><p>미션 카드 한 장이 끝나면 자리와 역할을 바꿔요. 한 장에 10분이 넘게 걸리면 그때도 바꿔요.</p></div>
+    <div><b>막혔을 때</b><p>① "어디까지는 맞았지?" 함께 말하기 → ② 천천히·한 줄씩 실행하기 → ③ 세 번 해도 막히면 힌트 보기</p></div>
+    <div><b>말하는 법</b><p>짝의 생각을 끝까지 들어요. 고칠 곳은 "3번째 줄"처럼 줄 번호로 말해요.</p></div>
+  </div>
+  <h2 class="sec">짝 코딩 기록표</h2>
+  <div class="scroll"><table class="rec">
+    <thead><tr><th class="l">미션 카드 (차시·번호)</th><th>드라이버</th><th>예측이 맞았나요? (○ △ ×)</th><th>성공</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+  </table></div>
+</section>
+
+<!-- 3쪽: 규칙과 로봇 말 -->
+<section class="page" id="rules" style="--c:var(--c4)">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>학생용 · 3쪽</span><h2>종이로 하는 코딩: 규칙과 로봇 말</h2></div></div>
+  <p class="sub">앱이 없어도 코드는 읽을 수 있어요. 종이 판 위에서 로봇 말을 움직이며 코드를 한 줄씩 따라가요.</p>
+  <h2 class="sec">판 읽기</h2>
+  <div class="legend" id="legend"></div>
+  <h2 class="sec">명령과 종이에 표시하기</h2>
+  <div class="scroll"><table class="cmd">
+    <thead><tr><th class="l">명령</th><th class="l">로봇이 하는 일</th><th class="l">종이에 이렇게 표시해요</th></tr></thead>
+    <tbody>
+      <tr><td>moveForward()</td><td>보는 쪽으로 한 칸 가요.</td><td>지나간 길에 화살표를 그려요.</td></tr>
+      <tr><td>turnLeft()</td><td>제자리에서 왼쪽으로 돌아요.</td><td>로봇 말을 왼쪽으로 돌려요.</td></tr>
+      <tr><td>turnRight()</td><td>오른쪽으로 돌아요. turnLeft() 세 번과 같아요.</td><td>로봇 말을 오른쪽으로 돌려요.</td></tr>
+      <tr><td>collectGem()</td><td>지금 칸의 보석을 주워요.</td><td>보석에 ✓ 표시해요.</td></tr>
+      <tr><td>toggleSwitch()</td><td>지금 칸의 스위치를 켜거나 꺼요.</td><td>스위치 동그라미를 칠해요. 다시 하면 X.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="boxes">
+    <div><h3>버그 규칙</h3><p>갈 수 없는 칸으로 가거나, 보석이 없는 칸에서 collectGem(), 스위치가 없는 칸에서 toggleSwitch()를 하면 버그예요. 그 줄 번호에 X를 치고, 다음 줄부터 계속 따라가요.</p></div>
+    <div><h3>짝과 나누는 일</h3><p><b>읽는 사람</b>은 코드를 한 줄씩 소리 내어 읽어요. <b>움직이는 사람</b>은 로봇 말을 움직이고 표시해요. 활동이 바뀌면 역할을 바꿔요.</p></div>
+    <div><h3>사람 로봇 (도입 5분)</h3><ol><li>교실 바닥 타일이나 책상 사이 통로를 판으로 정해요.</li><li>한 명은 로봇, 한 명은 명령을 읽어요.</li><li>로봇은 들은 명령만 해요. 오른쪽으로 돌라는 명령이 없으면 오른쪽으로 못 돌아요!</li></ol></div>
+    <div><h3>방향 읽기</h3><p>로봇 말의 뾰족한 쪽이 보는 쪽이에요. 답을 쓸 때는 <span class="dirs">↑ → ↓ ←</span> 가운데 하나에 ○ 해요. 칸 이름은 C2처럼 글자(가로) + 숫자(세로)로 써요.</p></div>
+  </div>
+  <h2 class="sec">로봇 말 오리기</h2>
+  <p>점선대로 잘라 판의 출발 칸(로봇이 그려진 칸)에 올려놓고 시작해요.</p>
+  <div class="tokens" id="tokens"></div>
+</section>
+
+<!-- 4쪽: 활동지 1 명령 -->
+<section class="page" id="w1" style="--c:var(--c1)">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>활동지 1 · 4쪽</span><h2>명령: 차례대로 따라가기</h2></div><p class="who">짝 이름 <i class="ln"></i><i class="ln"></i></p></div>
+  <p class="sub">미션 카드 1차시와 같은 개념이에요. 코드는 위에서 아래로, 한 줄씩 차례대로 실행돼요.</p>
+  <p class="thinkline"><b>THINKING NOTE</b>P · 예측 — 실행 전 예상하는 마지막 위치는? <i class="ln"></i></p>
+  <div class="act">
+    <h3><span>R · I / 활동 1</span>코드 따라가기</h3>
+    <p class="how">한 명은 코드를 소리 내어 읽고, 한 명은 로봇 말을 움직이며 지나간 길에 화살표를 그려요.</p>
+    <div class="pair"><div data-board="w1a"></div><div data-code="w1a"></div></div>
+    <ol class="qs">
+      <li>코드가 끝나면 로봇은 <i class="ln s"></i> 칸에 있고, <span class="dirs">↑ → ↓ ←</span> 쪽을 봐요.</li>
+      <li>주운 보석은 <i class="ln s"></i>개예요. 줍지 못한 보석이 있는 칸은 <i class="ln s"></i>이에요.</li>
+      <li>더 해 보기: 보석 3개를 모두 줍고 스위치도 켜는 코드를 종이 뒷면에 써 보세요. (turnLeft()만 쓸 수 있어요.)</li>
+    </ol>
+  </div>
+  <div class="act">
+    <h3><span>M / 활동 2</span>버그 찾기</h3>
+    <p class="how">이 코드로 보석 2개를 줍고 스위치 1개를 켜야 하는데, 버그가 하나 있어요. 먼저 따라가 보세요.</p>
+    <div class="pair"><div data-board="w1b"></div><div data-code="w1b"></div></div>
+    <ol class="qs">
+      <li>로봇이 처음으로 잘못하는 줄은 <i class="ln s"></i>번째 줄이에요. 왜 버그일까요? <i class="ln w"></i></li>
+      <li>고치는 방법: <i class="ln s"></i>번째 줄 다음에 <i class="ln w"></i> 를 넣어요.</li>
+      <li>고친 코드로 따라가면 로봇은 <i class="ln s"></i> 칸에서 <span class="dirs">↑ → ↓ ←</span> 쪽을 보고 끝나요.</li>
+    </ol>
+  </div>
+<p class="thinkline"><b>THINKING NOTE</b>성찰 — 처음 생각과 달라진 점 또는 그 근거는? <i class="ln"></i></p>
+</section>
+
+<!-- 5쪽: 활동지 2 함수 -->
+<section class="page" id="w2" style="--c:var(--c2)">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>활동지 2 · 5쪽</span><h2>함수: 묶어서 부르기</h2></div><p class="who">짝 이름 <i class="ln"></i><i class="ln"></i></p></div>
+  <p class="sub">미션 카드 2차시와 같은 개념이에요. 함수를 부르면 그 { } 안의 명령을 차례대로 하고, 끝나면 부른 곳으로 돌아와요.</p>
+  <p class="thinkline"><b>THINKING NOTE</b>P · 예측 — 함수 호출 전후 어떤 변화가 있을까? <i class="ln"></i></p>
+  <div class="act">
+    <h3><span>R · I / 활동 1</span>함수 따라가기</h3>
+    <p class="how">'부르는 코드'부터 읽어요. climb()을 만나면 '만든 함수'의 climb() 안으로 가서 따라가요.</p>
+    <div class="pair"><div data-board="w2a"></div><div data-codesplit="w2a"></div></div>
+    <ol class="qs">
+      <li>climb()을 한 번 부르면 기본 명령이 몇 개 실행될까요? turnRight() 안의 명령까지 세요. <i class="ln s"></i>개</li>
+      <li>함수 없이 기본 명령으로만 쓰면 모두 몇 줄이 될까요? <i class="ln s"></i>줄</li>
+      <li>코드가 끝나면 로봇은 <i class="ln s"></i> 칸에서 <span class="dirs">↑ → ↓ ←</span> 쪽을 봐요.</li>
+    </ol>
+  </div>
+  <div class="act">
+    <h3><span>M / 활동 2</span>내 함수 만들기</h3>
+    <p class="how">보석을 모두 줍고 스위치를 모두 켜요. 되풀이되는 동작에 이름을 붙여 함수로 만들고, 그 함수를 불러서 풀어요. turnRight()는 이미 만들어져 있어요.</p>
+    <div class="pair">
+      <div data-board="w2b"></div>
+      <div class="wr">
+        <div><span class="lab">만든 함수</span><div class="lines"><p>func <i class="ln w"></i>() {</p><p class="in"></p><p class="in"></p><p class="in"></p><p class="in"></p><p>}</p></div></div>
+        <div><span class="lab">부르는 코드</span><div class="lines"><p></p><p></p><p></p><p></p><p></p><p></p></div></div>
+      </div>
+    </div>
+    <ol class="qs">
+      <li>함수를 부르는 줄은 모두 <i class="ln s"></i>줄이에요. 함수 없이 쓰면 몇 줄이었을까요? <i class="ln s"></i>줄</li>
+      <li>짝에게 함수 이름만 말해 주세요. 짝이 하는 일을 맞혔나요? <span class="dirs">○ ×</span></li>
+    </ol>
+  </div>
+<p class="thinkline"><b>THINKING NOTE</b>성찰 — 처음 생각과 달라진 점 또는 그 근거는? <i class="ln"></i></p>
+</section>
+
+<!-- 6쪽: 활동지 3 for 반복문 -->
+<section class="page" id="w3" style="--c:var(--c3)">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>활동지 3 · 6쪽</span><h2>for 반복문: 몇 번 되풀이하기</h2></div><p class="who">짝 이름 <i class="ln"></i><i class="ln"></i></p></div>
+  <p class="sub">미션 카드 3차시와 같은 개념이에요. { } 안을 한 번 다 하면 맨 위로 돌아가 정한 횟수만큼 되풀이해요.</p>
+  <p class="thinkline"><b>THINKING NOTE</b>P · 예측 — 반복 횟수가 달라지면 무엇이 바뀔까? <i class="ln"></i></p>
+  <div class="act">
+    <h3><span>R · I / 활동 1</span>반복 따라가기</h3>
+    <p class="how">몇 번째 반복인지 길 옆에 1, 2, 3, 4를 써 두면 따라가기 쉬워요.</p>
+    <div class="pair"><div data-board="w3a"></div><div data-code="w3a"></div></div>
+    <ol class="qs">
+      <li>반복이 다 끝나면 로봇은 <i class="ln s"></i> 칸에서 <span class="dirs">↑ → ↓ ←</span> 쪽을 봐요.</li>
+      <li>{ } 안의 명령은 모두 몇 번 실행될까요? <i class="ln s"></i>번 (반복문 없이 쓰면 이만큼의 줄이 필요해요.)</li>
+      <li>1...4를 1...2로 바꾸면 로봇은 <i class="ln s"></i> 칸에서 <span class="dirs">↑ → ↓ ←</span> 쪽을 보고 멈춰요.</li>
+    </ol>
+  </div>
+  <div class="act">
+    <h3><span>M / 활동 2</span>반복문으로 바꾸기</h3>
+    <p class="how">왼쪽 코드는 반복문 없이 쓴 11줄이에요. 되풀이되는 부분을 괄호로 묶고, 오른쪽에 for 반복문으로 다시 써요.</p>
+    <div data-board="w3b" style="margin-bottom:5mm"></div>
+    <div class="pair"><div data-code="w3b"></div><div class="wr"><div><span class="lab">for 반복문으로 다시 쓰기</span><div class="lines"><p></p><p></p><p></p><p></p><p></p><p></p><p></p></div></div></div></div>
+    <ol class="qs">
+      <li>다시 쓴 코드는 for 줄과 } 줄까지 모두 세면 <i class="ln s"></i>줄이에요.</li>
+      <li>판이 길어져 보석이 10개가 되면, 다시 쓴 코드에서 어디만 바꾸면 될까요? <i class="ln w"></i></li>
+    </ol>
+  </div>
+<p class="thinkline"><b>THINKING NOTE</b>성찰 — 처음 생각과 달라진 점 또는 그 근거는? <i class="ln"></i></p>
+</section>
+
+<!-- 7쪽: 활동지 4 조건문 -->
+<section class="page" id="w4" style="--c:var(--c4)">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>활동지 4 · 7쪽</span><h2>조건문: 살펴보고 정하기</h2></div><p class="who">짝 이름 <i class="ln"></i><i class="ln"></i></p></div>
+  <p class="sub">미션 카드 4차시와 같은 개념이에요. isOnGem은 "보석 위에 있나?", isOnClosedSwitch는 "꺼진 스위치 위에 있나?"예요.</p>
+  <p class="thinkline"><b>THINKING NOTE</b>P · 예측 — 조건에 따라 달라지는 동작은? <i class="ln"></i></p>
+  <div class="act">
+    <h3><span>R · I / 활동 1</span>주사위 판 따라가기</h3>
+    <p class="how">? 칸마다 주사위를 굴려 놓을 것을 정해요. <b>1·2 → 보석, 3·4 → 꺼진 스위치, 5·6 → 빈칸</b>. 주사위가 없으면 짝이 정해 줘요. 같은 코드로 두 판을 따라가요.</p>
+    <div class="pair"><div data-board="w4a"></div><div data-code="w4a"></div></div>
+    <div class="scroll" style="margin-top:4mm"><table class="dice">
+      <thead><tr><th class="l">칸</th><th>B1</th><th>C1</th><th>D1</th><th>E1</th><th>F1</th></tr></thead>
+      <tbody>
+        <tr><th class="l">1판: 놓은 것</th><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th class="l">1판: 로봇이 한 일</th><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th class="l">2판: 놓은 것</th><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th class="l">2판: 로봇이 한 일</th><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <ol class="qs">
+      <li>두 판 모두 보석은 다 줍고 꺼진 스위치는 다 켰나요? 코드를 바꾸지 않았는데 왜 그럴까요? <i class="ln w"></i></li>
+      <li>if 없이 collectGem()만 썼다면 어떤 칸에서 버그가 날까요? <i class="ln w"></i></li>
+    </ol>
+  </div>
+  <div class="act">
+    <h3><span>M / 활동 2</span>else 따라가기</h3>
+    <p class="how">else는 "그 밖의 모든 경우"예요. 반복할 때마다 지금 칸에 보석이 있는지부터 살펴요.</p>
+    <div class="pair"><div data-board="w4b"></div><div data-code="w4b"></div></div>
+    <ol class="qs">
+      <li>12번 반복이 끝나면 로봇은 <i class="ln s"></i> 칸에서 <span class="dirs">↑ → ↓ ←</span> 쪽을 봐요. 주운 보석은 <i class="ln s"></i>개예요.</li>
+      <li>B1의 보석까지 주우려면 1...12의 12를 <i class="ln s"></i>(으)로 바꿔야 해요.</li>
+      <li>else { moveForward() } 부분을 지우면 로봇은 어떻게 될까요? <i class="ln w"></i></li>
+    </ol>
+  </div>
+<p class="thinkline"><b>THINKING NOTE</b>성찰 — 처음 생각과 달라진 점 또는 그 근거는? <i class="ln"></i></p>
+</section>
+
+<!-- 8쪽: 정답 -->
+<section class="page" id="key">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / FIELD NOTES / BASIC</div>
+  <div class="top"><div><span>교사용 · 8쪽</span><h2>정답</h2></div></div>
+  <p class="sub">길과 답은 3쪽 규칙대로 확인했습니다. '더 해 보기'와 '내 함수 만들기'는 예시 풀이이며, 다른 풀이도 맞을 수 있습니다.</p>
+  <div class="ans">
+    <div style="--k:var(--c1)"><h3>활동지 1 · 명령</h3>
+      <p><b class="k">활동 1</b> A5 → B5 → C5(보석) → 왼쪽으로 돌기 → C4 → C3(스위치) → C2(보석). 마지막 <b>C2, ↑</b>. 주운 보석 <b>2개</b>, 남은 보석 <b>E5</b>.</p>
+      <p>더 해 보기 예시 (17줄)</p><div class="seq" id="seq-w1a"></div>
+      <p><b class="k">활동 2</b> <b>6번째 줄</b>: 한 칸 덜 가서 C3에서 스위치를 켜려 해요(C3에는 스위치가 없어요). <b>5번째 줄 다음에 moveForward()</b>를 넣어요. 고치면 마지막 <b>D2, ↑</b>. 고치기 전에는 9번째 줄(C2에서 collectGem())도 버그예요.</p>
+    </div>
+    <div style="--k:var(--c2)"><h3>활동지 2 · 함수</h3>
+      <p><b class="k">활동 1</b> climb() 한 번에 기본 명령 <b>7개</b>(turnRight() 안의 turnLeft() 3개 포함). 함수 없이 쓰면 <b>23줄</b>(7×3+2). 보석 B3·C2·D1, 스위치 E1. 마지막 <b>E1, →</b>.</p>
+      <p><b class="k">활동 2</b> 예시 풀이. 부르는 줄 <b>5줄</b>, 함수 없이 쓰면 <b>17줄</b>(turnRight() 포함). 이름은 하는 일이 드러나면 모두 맞아요.</p>
+      <div data-solsplit="w2b"></div>
+    </div>
+    <div style="--k:var(--c3)"><h3>활동지 3 · for 반복문</h3>
+      <p><b class="k">활동 1</b> 마지막 <b>A5, →</b>(처음 자리로 돌아와요). { } 안 명령 6개 × 4번 = <b>24번</b>. 1...2로 바꾸면 <b>E1, ←</b>.</p>
+      <p><b class="k">활동 2</b> 예시 풀이 <b>7줄</b>. 보석이 10개면 <b>1...3을 1...10으로</b> 바꿔요.</p>
+      <div data-sol="w3b"></div>
+    </div>
+    <div style="--k:var(--c4)"><h3>활동지 4 · 조건문</h3>
+      <p><b class="k">활동 1</b> 주사위가 어떻게 나와도 보석은 다 줍고 꺼진 스위치는 다 켜요. 칸마다 무엇이 있는지 살펴보고 알맞은 일을 고르기 때문이에요. if 없이 collectGem()만 쓰면 보석이 없는 칸(스위치·빈칸)에서 버그가 나요.</p>
+      <p><b class="k">활동 2</b> 마지막 <b>C1, ←</b>, 주운 보석 <b>2개</b>(E5, E1). 12를 <b>14</b>로 바꿔요(13번째에 B1 도착, 14번째에 줍기). else 부분을 지우면 <b>A5에서 움직이지 않아요</b>. 첫 칸에 보석이 없어 아무것도 하지 않기 때문이에요.</p>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="boards">
+{
+ "w1a": {"map":["##..#","#.G..","#.S..","##.#.","..G.G"], "start":[0,4,"E"],
+  "code":"moveForward()\nmoveForward()\ncollectGem()\nturnLeft()\nmoveForward()\nmoveForward()\ntoggleSwitch()\nmoveForward()\ncollectGem()",
+  "sol":"moveForward()\nmoveForward()\ncollectGem()\nmoveForward()\nmoveForward()\ncollectGem()\nturnLeft()\nmoveForward()\nmoveForward()\nmoveForward()\nturnLeft()\nmoveForward()\nmoveForward()\ncollectGem()\nturnLeft()\nmoveForward()\ntoggleSwitch()"},
+ "w1b": {"map":["#.###","#..G#","#G.S.","##..."], "start":[1,0,"S"],
+  "code":"moveForward()\nmoveForward()\ncollectGem()\nturnLeft()\nmoveForward()\ntoggleSwitch()\nturnLeft()\nmoveForward()\ncollectGem()",
+  "sol":"moveForward()\nmoveForward()\ncollectGem()\nturnLeft()\nmoveForward()\nmoveForward()\ntoggleSwitch()\nturnLeft()\nmoveForward()\ncollectGem()"},
+ "w2a": {"map":["###GS","##G.#","#G.##","..###"], "start":[0,3,"E"],
+  "code":"func turnRight() {\n    turnLeft()\n    turnLeft()\n    turnLeft()\n}\nfunc climb() {\n    moveForward()\n    turnLeft()\n    moveForward()\n    turnRight()\n    collectGem()\n}\n\nclimb()\nclimb()\nclimb()\nmoveForward()\ntoggleSwitch()"},
+ "w2b": {"map":[".GSGS","####G","####S","####G","####S"], "start":[0,0,"E"],
+  "sol":"func gemThenSwitch() {\n    moveForward()\n    collectGem()\n    moveForward()\n    toggleSwitch()\n}\n\ngemThenSwitch()\ngemThenSwitch()\nturnRight()\ngemThenSwitch()\ngemThenSwitch()"},
+ "w3a": {"map":["..G..",".###.","G###G",".###.","..G.."], "start":[0,4,"E"],
+  "code":"for i in 1...4 {\n    moveForward()\n    moveForward()\n    collectGem()\n    moveForward()\n    moveForward()\n    turnLeft()\n}"},
+ "w3b": {"map":["..G.G.GS"], "start":[0,0,"E"],
+  "code":"moveForward()\nmoveForward()\ncollectGem()\nmoveForward()\nmoveForward()\ncollectGem()\nmoveForward()\nmoveForward()\ncollectGem()\nmoveForward()\ntoggleSwitch()",
+  "sol":"for i in 1...3 {\n    moveForward()\n    moveForward()\n    collectGem()\n}\nmoveForward()\ntoggleSwitch()"},
+ "w4a": {"map":[".?????"], "start":[0,0,"E"],
+  "code":"for i in 1...5 {\n    moveForward()\n    if isOnGem {\n        collectGem()\n    } else if isOnClosedSwitch {\n        toggleSwitch()\n    }\n}"},
+ "w4b": {"map":["#G..G","#.##.","#.##.","####.","....G"], "start":[0,4,"E"],
+  "code":"for i in 1...12 {\n    if isOnGem {\n        collectGem()\n        turnLeft()\n    } else {\n        moveForward()\n    }\n}"}
+}
+</script>
+<script>
+{
+const B = JSON.parse(document.getElementById('boards').textContent);
+const GEM = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 18.5 9 10 18.5 1.5 9Z" fill="#7857aa"/><path d="M10 1.5 13.6 9 10 18.5 6.4 9Z" fill="#fff" opacity=".28"/><path d="M1.5 9h17" stroke="#fff" stroke-opacity=".35"/></svg>';
+const SW = '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.5" fill="#fff" stroke="#172c40" stroke-width="1.6"/><circle cx="10" cy="10" r="4.4" fill="#fff" stroke="#172c40" stroke-width="1.6"/></svg>';
+const DEG = {N:0, E:90, S:180, W:270};
+const bot = d => `<svg class="bot" viewBox="0 0 20 20" style="transform:rotate(${DEG[d]}deg)" aria-label="로봇"><circle cx="10" cy="10" r="8.6" fill="#172c40"/><path d="M10 3.4 15.2 12.6H4.8Z" fill="#fff"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const hl = s => esc(s).replace(/\b(func|for|in|if|else)\b/g, '<b class="kw">$1</b>');
+const COLS = 'ABCDEFGH';
+
+const board = b => {
+  const cols = b.map[0].length;
+  let h = `<div class="bd" style="--cols:${cols}" role="img" aria-label="${cols}칸 × ${b.map.length}줄 판"><i></i>` + [...Array(cols)].map((_, x) => `<i class="lb">${COLS[x]}</i>`).join('');
+  b.map.forEach((row, y) => {
+    h += `<i class="lb">${y + 1}</i>`;
+    [...row].forEach((ch, x) => {
+      const st = b.start[0] === x && b.start[1] === y ? bot(b.start[2]) : '';
+      h += ch === '#' ? '<i class="c v"></i>' : ch === '?' ? '<i class="c q">?</i>' : `<i class="c">${ch === 'G' ? GEM : ch === 'S' ? SW : ''}${st}</i>`;
+    });
+  });
+  return h + '</div>';
+};
+const code = (src, start = 1) => `<ol class="code" start="${start}">${src.split('\n').map(l => `<li>${hl(l) || ' '}</li>`).join('')}</ol>`;
+const split = src => {
+  const i = src.indexOf('\n\n'), a = src.slice(0, i), b = src.slice(i + 2);
+  return `<div class="cs"><div><span class="lab">만든 함수</span>${code(a)}</div><div><span class="lab">부르는 코드</span>${code(b, a.split('\n').length + 2)}</div></div>`;
+};
+const compact = src => {
+  const out = [];
+  for (const t of src.split('\n')) { const last = out[out.length - 1]; if (last && last.t === t) last.n++; else out.push({t, n: 1}); }
+  return out.map(o => esc(o.t) + (o.n > 1 ? ` ×${o.n}` : '')).join(' → ');
+};
+
+document.querySelectorAll('[data-board]').forEach(el => { el.innerHTML = board(B[el.dataset.board]); });
+document.querySelectorAll('[data-code]').forEach(el => { el.innerHTML = code(B[el.dataset.code].code); });
+document.querySelectorAll('[data-codesplit]').forEach(el => { el.innerHTML = split(B[el.dataset.codesplit].code); });
+document.querySelectorAll('[data-sol]').forEach(el => { el.innerHTML = code(B[el.dataset.sol].sol); });
+document.querySelectorAll('[data-solsplit]').forEach(el => { el.innerHTML = split(B[el.dataset.solsplit].sol); });
+document.getElementById('seq-w1a').innerHTML = compact(B.w1a.sol);
+document.getElementById('legend').innerHTML = [
+  [`<i>${bot('E')}</i>`, '로봇 (뾰족한 쪽이 보는 쪽)'], [`<i>${GEM}</i>`, '보석'], [`<i>${SW}</i>`, '꺼진 스위치'],
+  ['<i></i>', '갈 수 있는 칸'], ['<i class="v"></i>', '갈 수 없는 칸'], ['<i style="border-style:dashed;font-family:Jua">?</i>', '무엇이 있을지 모르는 칸']
+].map(([a, b]) => `<span>${a}${b}</span>`).join('');
+document.getElementById('tokens').innerHTML = [...Array(12)].map(() => `<i>${bot('N')}</i>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코딩 배우기 1 미션 카드</title>
+<meta name="claude:search" content="Swift Playground '코딩 배우기 1'의 명령, 함수, for 반복문, 조건문 챕터를 4차시로 나눈 인쇄용 미션 카드입니다. 차시마다 안내 카드, 기본 미션 카드, 심화 미션 카드가 있고 맨 앞에 교사용 안내 쪽이 있습니다. A4 한 쪽에 카드 4장씩 들어가 잘라 쓰는 수업 카드 묶음입니다.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151c);--ink:light-dark(#172c40,#e9edf4);--soft:light-dark(#566074,#a9b3c4);--line:light-dark(#dde2ea,#2a313d);
+--c1:#2563eb;--c2:#7c3aed;--c3:#a45430;--c4:#db2777;--gem:#7857aa;--paper:#fff;--pink:#172c40}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,"Noto Sans KR",monospace}
+.scroll{overflow-x:auto}
+nav.bar{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav.bar .scroll{display:flex;gap:6px;padding:10px max(16px,4vw);max-width:1240px;margin:0 auto}
+nav.bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);min-height:40px}
+nav.bar a:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+nav.bar a i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+@media(min-width:900px){nav.bar{position:sticky;top:0}}
+
+.guide{max-width:1080px;margin:0 auto;padding:clamp(28px,4vw,56px) max(16px,4vw)}
+.guide h1{font-size:clamp(34px,5vw,48px)}
+.lead{font-size:17px;max-width:62ch;margin:12px 0 22px}
+.flow{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.flow li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45}
+.flow b{display:block;font-size:16px;margin-bottom:4px}
+.flow b span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;margin-right:7px}
+.guide h2{font-size:24px;margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:24px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:700}
+td ol{margin:0;padding:0;list-style:none}
+td li{margin:1px 0}
+td li b{display:inline-block;min-width:1.4em;color:var(--soft)}
+td li i{font-style:normal;color:var(--soft);font-size:13px}
+td.ch{font-family:"Jua","Noto Sans KR",sans-serif;font-size:19px;white-space:nowrap}
+td.ch span{display:block;font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two ul{margin:0;padding-left:1.1em;font-size:14px;line-height:1.6}
+.two li{margin-bottom:6px}
+.src{font-size:13px;color:var(--soft);margin-top:18px}
+.src a{color:inherit}
+
+.lesson{max-width:1240px;margin:0 auto;padding:28px max(16px,3vw) 8px}
+.lesson>h2{font-size:30px;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lesson>h2 small{font-family:"Noto Sans KR",sans-serif;font-size:15px;color:var(--soft)}
+.lesson>h2 i{width:16px;height:16px;border-radius:50%}
+.sheets{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.sheet{display:contents}
+
+.card{width:min(100%,99mm);min-height:140mm;background:#fff;color:#172c40;border:1.5px dashed #b4bcc9;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;font-size:14px;line-height:1.5}
+.card>header{background:var(--c);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 15px;font-weight:700;font-size:13px}
+.card .body{padding:12px 16px 10px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-size:27px;color:#172c40}
+.find{font-size:13px;color:#566074;margin:-3px 0 0}
+.find i{font-style:normal;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;color:#172c40}
+.goal{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;font-size:14.5px}
+.goal span{display:inline-flex;align-items:center;gap:5px}
+.goal svg{width:19px;height:19px;flex:none}
+.lab{display:block;font-size:13px;font-weight:700;color:var(--c);margin-bottom:2px}
+.card p{margin:0}
+.chip{display:inline-block;background:#f3f5fa;border:1px solid #d6dbe6;border-radius:6px;padding:1px 7px;font-size:13.5px;margin:2px 5px 2px 0;color:#172c40}
+.kw{color:var(--c);font-weight:700}
+.ph{font-family:"Noto Sans KR",sans-serif;color:#8a93a3;font-style:italic}
+.pre{background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:9px;padding:9px 11px}
+.hint{margin-top:auto;border-top:1.5px dashed #d6dbe6;padding-top:8px;color:#3a4352}
+.card>footer{border-top:1px solid #e3e7ee;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#3a4352}
+.box{display:inline-block;width:13px;height:13px;border:1.7px solid #172c40;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.blank{display:inline-block;width:30px;border-bottom:1.4px solid #172c40;margin:0 2px}
+
+.adv>header{background:#fff;color:var(--c);border-bottom:3px solid var(--c);font-size:14px}
+.adv>header b{font-size:18px;letter-spacing:1px}
+.adv .pre{background:#fff;border:2px solid var(--c)}
+
+.intro>header{display:block;padding:11px 16px 9px}
+.intro>header span{font-size:14px;opacity:.9}
+.intro>header b{display:block;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:38px;line-height:1.05;margin-top:2px}
+.intro>header i{font-style:normal;font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;opacity:.9}
+.intro .body{gap:7px}
+.idea{font-size:15px;font-weight:700;line-height:1.42}
+.intro pre{margin:0;background:#f3f5fa;border:1px solid #d6dbe6;border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.38;white-space:pre-wrap}
+.intro dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:13px}
+.intro dt{font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;font-weight:700}
+.intro dd{margin:0;color:#3a4352}
+.tip{font-weight:700;color:var(--c)}
+.stuck{margin-top:auto;padding:7px 10px;background:#f3f5fa;border-radius:9px;font-size:13px}
+.stuck ol{margin:2px 0 0;padding-left:19px}
+
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+
+@page{size:A4 portrait;margin:0}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff}
+  .noprint,.lesson>h2{display:none!important}
+  .guide{width:210mm;height:297mm;max-width:none;padding:11mm 13mm 8mm;break-after:page;overflow:hidden}
+  .guide h1{font-size:34px}
+  .lead{font-size:14px;margin:6px 0 10px}
+  .flow{margin-bottom:12px;gap:8px}
+  .flow li{font-size:12.5px;padding:8px 10px}
+  .flow b{font-size:14px}
+  .guide h2{font-size:19px;margin:2px 0 6px}
+  table{font-size:12.5px;margin-bottom:12px}
+  th,td{padding:5px 8px}
+  td.ch{font-size:17px}
+  td li i{font-size:12px}
+  .two{gap:18px}
+  .two ul{font-size:12.5px;line-height:1.5}
+  .two li{margin-bottom:4px}
+  .src{font-size:11.5px;margin-top:8px}
+  .lesson{padding:0;max-width:none}
+  .sheets{display:block}
+  .sheet{display:grid;grid-template-columns:99mm 99mm;grid-template-rows:140mm 140mm;gap:2mm;width:210mm;height:297mm;place-content:center;break-after:page}
+  .card{width:99mm;height:140mm;min-height:0;border-radius:0}
+}
+
+/* Code Maze Lab — original editorial design system */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f4f2ec;--ink:#172c40;--soft:#536574;--line:#d5dcd9;--c0:#263e50;--c1:#285b97;--c2:#6d5192;--c3:#a45430;--c4:#27725f;--gem:#7857aa;--paper:#fff;--pink:#d97f8a}
+body{font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);font-weight:400}
+h1,h2,h3,td.ch,.intro>header b{font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800;letter-spacing:-.055em;line-height:1.2}
+code,pre,.mono,ol.code{font-family:"JetBrains Mono",Consolas,"DejaVu Sans Mono",monospace}
+nav.bar{background:#172c40;color:white;border:0;position:sticky;top:0}
+nav.bar .scroll{align-items:center}
+nav.bar a{border:1px solid #516574;color:#fff;border-radius:5px;font-size:12px;min-height:34px;padding:7px 12px}
+nav.bar a:hover,nav.bar a:focus-visible{background:#fff;color:#172c40}
+.brand{font-size:13px;letter-spacing:.035em;font-weight:800;white-space:nowrap;padding-right:12px;flex:none}
+.print-action{font:inherit;font-size:12px;font-weight:800;white-space:nowrap;background:#e4f2e9;color:#172c40;border:0;padding:9px 14px;border-radius:5px;cursor:pointer;flex:none}
+.edition{display:flex;align-items:center;gap:9px;margin:0 0 8px;color:#40566b;font-weight:800;letter-spacing:.045em;font-size:10.5px}
+.edition:before{content:"";width:20px;height:9px;background:linear-gradient(90deg,#285b97 0 25%,#6d5192 25% 50%,#c77548 50% 75%,#27725f 75%);display:inline-block}
+.primm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:8px 0 12px}
+.primm div{background:#edf1ef;border-top:3px solid var(--pc);padding:5px 7px;line-height:1.3}
+.primm b{display:block;font-size:10px;color:#172c40;letter-spacing:.025em}
+.primm span{font-size:10.5px;color:#40566b}
+.thinkline{border-left:3px solid var(--c);background:#f2f4f1;padding:4px 8px;font-size:12px;line-height:1.4;margin:7px 0}
+.thinkline b{color:var(--c);font-size:10px;letter-spacing:.025em;display:inline-block;margin-right:7px}
+.thinkline .ln{width:35mm}
+.note,.stuck,.pre{background:#f2f4f1}
+@media print{html,body{background:white}.edition{font-size:9.5px;margin-bottom:5px}.primm{margin:5px 0 7px}.primm div{padding:4px 6px}.thinkline{font-size:11px;margin:4px 0}}
+
+.guide{background:#fff;max-width:1080px;margin:22px auto;border:1px solid #d5dcd9;border-radius:12px}
+.guide h1{font-size:clamp(26px,4vw,44px);max-width:80%;color:#172c40}
+.flow li{border:0;border-radius:0;background:#eef2f0;border-top:4px solid #285b97}
+.flow li:nth-child(2){border-color:#6d5192}.flow li:nth-child(3){border-color:#a45430}.flow li:nth-child(4){border-color:#27725f}
+.flow b span{border-radius:3px;background:#172c40;color:#fff}
+.guide h2{border-left:4px solid #172c40;padding-left:8px}
+.guide table{border-top:2px solid #172c40}
+.guide th{background:#e9eeed}
+.lesson>h2{font-weight:800;color:#172c40}
+.lesson>h2 i{border-radius:3px}
+.card{border:1px dashed #9eaaa9;border-radius:2px;box-shadow:0 4px 14px #172c4010;color:#172c40}
+.card>header{background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);border-top:6px solid var(--c);padding:8px 13px;font-size:12px}
+.card>header span:last-child{font-weight:800}
+.card .body{gap:8px;padding:10px 13px}
+.card h3{font-size:25px;color:#172c40;line-height:1.2}
+.card .find{color:#536574}
+.goal{padding:5px 0;border-top:1px solid #d5dcd9;border-bottom:1px solid #d5dcd9;font-size:13px}
+.lab{font-size:11px;font-weight:800;letter-spacing:.025em}
+.chip{border-radius:3px;background:#f3f5f3;border:1px solid #d5dcd9}
+.pre{border-radius:2px;background:color-mix(in srgb,var(--c) 9%,#fff);border-left:4px solid var(--c);padding:7px 9px}
+.hint{border-top:1px solid #d5dcd9}
+.card>footer{background:#f5f6f2;border-top:1px solid #d5dcd9;padding:7px 13px;font-size:12px}
+.adv>header{background:#fff;border-top:6px solid var(--c);border-bottom:1px solid #d5dcd9}
+.adv .pre{border:0;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,#fff)}
+.intro>header{background:var(--c);color:white;padding:12px 14px;border-top:0;position:relative;overflow:hidden}
+.intro>header:after{content:"";position:absolute;right:-15px;top:-30px;width:95px;height:95px;border:18px solid #ffffff40;border-radius:50%;pointer-events:none}
+.intro>header b{font-size:32px;font-weight:800}
+.intro>header span,.intro>header i{font-size:12px}
+.intro .stuck{border-radius:2px;border-left:3px solid var(--c);padding:7px 9px}
+.intro pre{border-radius:3px;background:#f3f5f3}
+.card .evidence{font-size:11px;color:#536574;border-top:1px dotted #9eaaa9;margin-top:2px;padding-top:4px}
+.card .evidence i{display:inline-block;width:30mm;border-bottom:1px solid #a3acab;height:1em}
+@media print{.guide{margin:0;border:0;border-radius:0}.guide h1{font-size:30px}.card{box-shadow:none}.card .body{gap:7px}.card h3{font-size:23px}.card>header{padding:6px 12px}.card .body{padding:9px 12px}.card>footer{padding:6px 12px}.intro>header b{font-size:30px}.intro>header{padding:9px 12px}.intro .body{gap:6px}}
+@media print{.guide{height:auto;min-height:297mm;overflow:visible}.sheet:last-child{break-after:page}.lesson:last-child .sheet:last-child{break-after:auto}}
+
+/* Summer Studio · pastel colour variant; no learning-content or layout changes */
+:root,:root[data-theme=dark],:root[data-theme=light]{
+  --bg:#fff5ed;--ink:#26374b;--soft:#526477;--line:#d7d8da;--c0:#395d71;
+  --c1:#246388;--c2:#75529b;--c3:#a34d42;--c4:#33704f;
+  --sky:#a2d9ef;--lilac:#d8c2ef;--peach:#ffc0a6;--mint:#bfe4bb;
+  --rose:#f5b7c8;--sun:#f8e5a1;--pink:#dc778d;--paper:#fffdf9;
+}
+body{color:var(--ink)}
+nav.bar{background:#d4edfa;border-bottom:1px solid #99c4db;color:#26374b}
+nav.bar a{background:#fffdf9;color:#26374b;border:1px solid #accbdb}
+nav.bar a:hover,nav.bar a:focus-visible{background:#f5b7c8;color:#26374b}
+.print-action{background:#f8e5a1;color:#26374b}
+.edition{color:#395d71}
+.edition:before{background:linear-gradient(90deg,#a2d9ef 0 25%,#d8c2ef 25% 50%,#ffc0a6 50% 75%,#bfe4bb 75%);height:10px;width:24px}
+.guide,.page,.card{border-color:#d5d9d5;background:#fffdfb;box-shadow:0 4px 14px #395d7110}
+.guide h1,.guide h2,.lesson>h2,.top h2,.card h3{color:#26374b}
+.guide table{border-top-color:#246388}
+.guide th,th{background:#e1eff7}
+.flow li:nth-child(1){background:#d7edf8;border-color:#246388}
+.flow li:nth-child(2){background:#ecdef8;border-color:#75529b}
+.flow li:nth-child(3){background:#ffe2d4;border-color:#a34d42}
+.flow li:nth-child(4){background:#e2f2dd;border-color:#33704f}
+.flow b span{background:#26374b;color:#fff}
+.primm div:nth-child(1){background:#d7edf8;border-top-color:#246388}
+.primm div:nth-child(2){background:#e2f2dd;border-top-color:#33704f}
+.primm div:nth-child(3){background:#ecdef8;border-top-color:#75529b}
+.primm div:nth-child(4){background:#ffe2d4;border-top-color:#a34d42}
+.primm div:nth-child(5){background:#fcf0c6;border-top-color:#99691f}
+[style*="--c:var(--c1)"],[style*="--k:var(--c1)"],[style*="--c:var(--c1)"] .card{--pastel:#a2d9ef;--wash:#e1f3fa}
+[style*="--c:var(--c2)"],[style*="--k:var(--c2)"]{--pastel:#d8c2ef;--wash:#f0e7fa}
+[style*="--c:var(--c3)"],[style*="--k:var(--c3)"]{--pastel:#ffc0a6;--wash:#ffeadf}
+[style*="--c:var(--c4)"],[style*="--k:var(--c4)"]{--pastel:#bfe4bb;--wash:#e7f5e2}
+.card>header{background:var(--pastel,#d4edfa);color:#26374b;border-top-color:var(--c)}
+.adv>header{background:var(--wash,#e1f3fa);color:#26374b;border-bottom-color:var(--pastel,#a2d9ef)}
+.intro>header{background:var(--pastel,#d4edfa);color:#26374b}
+.intro>header:after{border-color:#fff9;box-shadow:0 0 0 8px #fff3}
+.intro>header i,.intro>header span{opacity:1}
+.card .pre{background:var(--wash,#e1f3fa);border-left-color:var(--c)}
+.card>footer{background:#f7f0e5;color:#26374b}
+.stuck,.intro pre,.chip{background:#fbf2dc;border-color:#e1d9c7}
+.goal,.hint{border-color:#d5d9d5}
+.thinkline{background:var(--wash,#e1f3fa);border-left-color:var(--c)}
+.top{border-bottom-color:var(--c)}
+.top>div:first-child:after{background:conic-gradient(var(--pastel,#a2d9ef) 0 25%,transparent 0 50%,#f5b7c8 0 75%,transparent 0);border:1px solid #dbcfc4}
+.act h3 span{background:var(--pastel,#a2d9ef);color:#26374b}
+.sit,.role{background:var(--wash,#e1f3fa);border-top-color:var(--k)}
+.role .say{background:#fffdf9}
+.steps{background:#fff9e9}
+.steps div:nth-child(1){background:#e1f3fa}
+.steps div:nth-child(2){background:#f0e7fa}
+.steps div:nth-child(3){background:#ffeadf}
+.steps div:nth-child(4){background:#e7f5e2}
+.note,.tree,.fns{background:#fcf2d9}
+.boxes>div:nth-child(1){background:#e1f3fa}.boxes>div:nth-child(2){background:#f0e7fa}
+.boxes>div:nth-child(3){background:#ffeadf}.boxes>div:nth-child(4){background:#e7f5e2}
+ol.code{background:#f7f4ee;border-color:#d9dcd7;border-left-color:var(--c)}
+.bd .c{background:#fffdfb;border-color:#9eacb5}
+.bd .c.v,.legend i.v{background:repeating-linear-gradient(135deg,#b9d4d8 0 2px,#e8f3f2 2px 6px);border-color:#9eacb5}
+.bd .c.q{background:#fcf0c6}
+.ans>div{background:var(--wash,#fffdf9);border-color:#d7d8da;border-top-color:var(--k)}
+.ans ol.code,.ans .seq{background:#fffdf9}
+@media print{
+  html,body,.guide,.page,.card{background:#fff!important;box-shadow:none}
+  .card>header,.intro>header,.adv>header,.primm div,.sit,.role,.act h3 span,.thinkline{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="bar noprint" aria-label="차시 바로 가기"><div class="scroll"><span class="brand">CODE MAZE LAB</span><button class="print-action" onclick="window.print()">인쇄 / PDF 저장</button>
+  <a href="#guide">교사용 안내</a>
+  <a href="#l1"><i style="background:var(--c1)"></i>1차시 명령</a>
+  <a href="#l2"><i style="background:var(--c2)"></i>2차시 함수</a>
+  <a href="#l3"><i style="background:var(--c3)"></i>3차시 for 반복문</a>
+  <a href="#l4"><i style="background:var(--c4)"></i>4차시 조건문</a>
+</div></nav>
+
+<section class="guide" id="guide">
+  <div class="edition">CODE MAZE LAB / SUMMER STUDIO / MISSION DECK</div><h1>코딩 배우기 1<br>미션 카드</h1>
+  <p class="lead">Swift Playground '코딩 배우기 1'의 명령·함수·for 반복문·조건문 네 챕터를 45분 4차시로 나눴습니다. 차시마다 <b>안내 1장, 기본 미션 3~4장, 심화 미션 3~4장</b>으로 모두 32장(A4 8쪽)입니다.</p>
+  <ol class="flow">
+    <li><b><span>1</span>안내 카드</b>오늘 새로 쓰는 코드와 '막혔을 때 순서'를 함께 읽어요.</li>
+    <li><b><span>2</span>기본 미션</b>카드 순서대로 풀어요. 실행 전에 '예측'부터 말해요.</li>
+    <li><b><span>3</span>심화 미션</b>기본을 다 한 학생이 ★ 적은 카드부터 한 장씩 가져가요.</li>
+    <li><b><span>4</span>정리</b>카드 아래 체크칸을 채우고 짝에게 설명해요.</li>
+  </ol>
+  <div class="primm" aria-label="PRIMM 학습 방법"><div style="--pc:#285b97"><b>P · Predict</b><span>먼저 예측</span></div><div style="--pc:#27725f"><b>R · Run</b><span>실행·추적</span></div><div style="--pc:#6d5192"><b>I · Investigate</b><span>근거 분석</span></div><div style="--pc:#a45430"><b>M · Modify</b><span>고쳐 보기</span></div><div style="--pc:#263e50"><b>M · Make</b><span>새로 설계</span></div></div><h2>차시별 미션</h2>
+  <table class="stack">
+    <thead><tr><th>차시</th><th>기본 미션 (앱 속 퍼즐 순서)</th><th>심화 미션 (같은 챕터 나머지)</th></tr></thead>
+    <tbody id="plan"></tbody>
+  </table>
+  <div class="two">
+    <div>
+      <h2>이렇게 골랐습니다</h2>
+      <ul>
+        <li><b>기본 미션</b>은 그 챕터의 새 명령이나 개념이 처음 나오는 퍼즐입니다. 앱 순서 그대로라 차례대로 풀면 됩니다.</li>
+        <li><b>심화 미션</b>은 같은 챕터의 나머지 퍼즐입니다. 앞 차시 개념과 섞어 쓰거나(함수+반복, 반복+조건), 버그 찾기·가장 짧은 길처럼 한 번 더 생각해야 합니다. ★가 많을수록 어렵습니다.</li>
+        <li>명령 챕터의 '버그 찾아 고치기'는 막혔을 때 스스로 고치는 힘을 기르려고 기본에 넣었습니다.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>쓰기 전에</h2>
+      <ul>
+        <li><b>시간</b>: Apple 교사용 가이드는 챕터마다 3~4시간을 잡습니다(명령 3, 함수 3, for 반복문 3.5, 조건문 4). 45분에 기본 미션을 다 못 하면 다음 차시 앞부분에서 이어 가세요.</li>
+        <li><b>퍼즐 이름</b>: 카드의 한국어 제목은 수업용으로 지은 것입니다. 한국어로 설정된 앱에서는 이름이 다르게 보일 수 있어, 카드에 '챕터 안 몇 번째 퍼즐'과 영어 이름을 함께 적었습니다. 순서는 Apple 정답 가이드(앱에 나오는 순서) 기준이니, 첫 수업 전에 앱에서 한 번 맞춰 보세요.</li>
+        <li><b>정답</b>: Apple 정답 가이드 명령 2~3쪽, 함수 3~6쪽, for 반복문 7~9쪽, 조건문 10~12쪽. 교사용으로만 쓰세요.</li>
+        <li><b>인쇄</b>: A4 세로, 실제 크기(100%), 배경 그래픽 켜기. 점선을 따라 자릅니다.</li>
+        <li><b>기기가 모자라거나 인터넷이 끊기면</b>: '코딩 배우기 1 종이 활동지'의 짝 코딩·언플러그드 활동으로 바꿉니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">출처: Apple, <a href="https://education-static.apple.com/teaching-code/learn-to-code-solutions.pdf">Everyone Can Code Puzzles Solution Guide</a>(퍼즐 순서와 목표) · Apple, <a href="https://www.apple.com/education/docs/everyone-can-code-curriculum-guide.pdf">Everyone Can Code Curriculum Guide</a>(챕터별 권장 시간)</p>
+<p class="src">학습 설계 참고: <a href="https://static.raspberrypi.org/files/curriculum/quickreads/11-Pedagogy_Summary_PRIMM_V4_2023.pdf">PRIMM (Raspberry Pi Foundation)</a> · <a href="https://pz.harvard.edu/thinking-routines">Visible Thinking (Project Zero)</a>. 원본 학습 미션을 바탕으로 독자적으로 편집했습니다.</p>
+</section>
+
+<div id="lessons"></div>
+
+<script>
+{
+const LESSONS = [
+ {n:1, ch:'명령', en:'Commands', c:'var(--c1)',
+  idea:'Byte는 내가 쓴 명령을 위에서 아래로, 한 줄씩 차례대로 해요.',
+  words:[['moveForward()','한 칸 앞으로 가기'],['turnLeft()','제자리에서 왼쪽으로 돌기'],['collectGem()','보석 줍기'],['toggleSwitch()','스위치 켜기·끄기']],
+  tip:'오른쪽으로 도는 명령은 없어요. 그럼 어떻게 돌까요?',
+  core:[
+   {t:'첫 명령 내리기', p:1, en:'Issuing Commands', goal:[['gem','보석 1개 줍기']], neu:['moveForward()','collectGem()'], pre:'Byte에서 보석까지 몇 칸인가요? 손가락으로 칸을 세어 보세요.', hint:'보석이 있는 칸에 도착한 다음에 collectGem()을 써요.'},
+   {t:'왼쪽으로 돌기', p:2, en:'Adding a New Command', goal:[['gem','보석 1개 줍기']], neu:['turnLeft()'], pre:'Byte는 어느 칸에서 돌아야 할까요? 그 칸을 손가락으로 짚어 보세요.', hint:'turnLeft()는 제자리에서 몸만 돌려요. 돈 다음에는 다시 moveForward()로 가요.'},
+   {t:'스위치 켜기', p:3, en:'Toggling a Switch', goal:[['gem','보석 1개 줍기'],['sw','스위치 1개 켜기']], neu:['toggleSwitch()'], pre:'보석과 스위치 가운데 무엇을 먼저 지나가나요?', hint:'스위치 칸 위에 멈춰서 toggleSwitch()를 써요. 지나가기만 하면 켜지지 않아요.'},
+   {t:'버그 찾아 고치기', p:4, en:'Finding and Fixing Bugs', goal:[['fix','버그 고치기'],['gem','보석 1개'],['sw','스위치 1개']], does:'미리 써 있는 코드에서 잘못된 곳 찾기 (디버깅)', pre:'실행하기 전에 코드를 읽고, Byte가 길을 잘못 드는 줄을 짚어 보세요.', hint:'천천히 실행하면 지금 실행 중인 줄이 표시돼요. Byte가 처음으로 엉뚱하게 움직이는 줄을 찾아요.'}],
+  adv:[
+   {s:1, t:'포털로 순간이동', p:5, en:'Portal Practice', goal:[['gem','보석 1개'],['sw','스위치 1개']], meet:'포털: 들어가면 다른 포털로 순간이동해요.', ch:'포털을 지난 뒤 Byte가 어느 쪽을 보고 있을지 실행 전에 예측하고, 맞았는지 확인해요.'},
+   {s:2, t:'버그 잡기 연습', p:6, en:'Bug Squash Practice', goal:[['fix','버그 고치기'],['sw','스위치 1개'],['gem','보석 1개']], ch:'고친 줄 위에 // 로 메모를 남겨요. 예) // 너무 일찍 돌았음', think:'버그를 찾는 데 어떤 방법이 가장 도움이 됐나요?'},
+   {s:3, t:'가장 짧은 길', p:7, en:'The Shortest Route', goal:[['gem','보석 1개'],['sw','스위치 1개']], ch:'명령 9줄로 풀 수 있어요. 9줄에 도전!', think:'짝과 줄 수를 비교해요. 줄 수가 적으면 무조건 좋은 코드일까요?'}]},
+ {n:2, ch:'함수', en:'Functions', c:'var(--c2)',
+  idea:'여러 명령을 하나로 묶고 이름을 붙이면 함수가 돼요. 이름만 부르면 묶음 전체가 실행돼요.',
+  code:'func «이름»() {\n    «묶을 명령»\n}\n\n«이름»()',
+  words:[['func','정의하기: 묶음을 만들고 이름 붙이기'],['이름()','부르기: 묶음 전체를 실행하기']],
+  tip:'만들기만 하고 부르지 않으면 Byte는 움직이지 않아요.',
+  core:[
+   {t:'오른쪽으로 돌기', p:1, en:'Composing a New Behavior', goal:[['gem','보석 1개 줍기']], does:'아는 명령만 모아서 새 동작 만들기', pre:'왼쪽으로 몇 번 돌면 오른쪽을 보게 될까요? 일어나서 내 몸으로 돌아 보세요.', hint:'turnLeft() 한 번에 90도씩 돌아요. 오른쪽을 보려면 왼쪽으로 270도!'},
+   {t:'첫 함수 만들기', p:2, en:'Creating a New Function', goal:[['sw','스위치 1개 켜기']], neu:['func turnRight() { }','turnRight()'], pre:'길에서 오른쪽으로 도는 곳이 몇 번 나오나요? 쓰기 전에 세어 보세요.', hint:'함수를 만든 다음, 아래쪽 코드에서 turnRight()라고 불러야 Byte가 돌아요.'},
+   {t:'묶어서 되풀이하기', p:3, en:'Collect, Toggle, Repeat', goal:[['gem','보석 모두'],['sw','스위치 모두']], does:'되풀이되는 동작을 찾아 내 함수로 만들기', pre:'판에서 똑같이 생긴 부분을 찾아보세요. 몇 번 나오나요?', hint:'보석 줍기와 스위치 켜기가 같은 모양으로 되풀이돼요. 그 한 묶음을 함수로 만들고, 하는 일이 보이는 이름을 붙여요.'}],
+  adv:[
+   {s:1, t:'판을 가로지르기', p:4, en:'Across the Board', goal:[['gem','보석 모두 줍기']], meet:'만든 함수를 여러 번 불러 넓은 판 풀기', ch:'함수 이름만 듣고 짝이 무슨 일을 하는지 맞히면 성공!'},
+   {s:2, t:'함수 안의 함수', p:5, en:'Nesting Patterns', goal:[['gem','보석 모두 줍기']], meet:'함수 안에서 다른 함수 부르기', ch:'뒤로 도는 함수를 먼저 만들고, 그 함수를 다른 함수 안에서 불러요.', think:'어디까지를 한 묶음으로 볼까요? 짝과 묶은 곳을 비교해요.'},
+   {s:2, t:'계단 줄 풀기', p:6, en:'Slotted Stairways', goal:[['gem','보석 모두 줍기']], meet:'함수 두 겹: 작은 함수를 부르는 큰 함수', ch:'한 줄을 푸는 함수를 만들고, 그 함수를 여러 번 불러 풀어요.'},
+   {s:3, t:'보물 찾기', p:7, en:'Treasure Hunt', goal:[['sw','스위치 모두 켜기']], ch:'내가 설계한 함수 두 개 이상으로 풀어요.', think:'갔다가 되돌아오는 길이 있나요? 그 동작에 이름을 붙여 보세요.'}]},
+ {n:3, ch:'for 반복문', en:'For Loops', c:'var(--c3)',
+  idea:'같은 동작을 여러 번 할 때는 for 반복문으로 몇 번 할지 정해 줘요.',
+  code:'for i in 1...3 {\n    «되풀이할 명령»\n}',
+  words:[['1...3','1부터 3까지, 세 번 (점은 세 개)'],['{ }','이 안의 명령을 정한 횟수만큼']],
+  tip:'함수는 묶기, 반복문은 여러 번 하기. 둘을 함께 쓸 수도 있어요.',
+  core:[
+   {t:'처음 쓰는 반복문', p:1, en:'Using Loops', goal:[['gem','보석 모두 줍기']], neu:['for i in 1...□ { }'], pre:'보석 하나를 줍기까지의 동작을 말로 해 보세요. 그 동작이 몇 번 되풀이되나요?', hint:'보석 하나를 줍는 한 묶음을 { } 안에 넣고, 몇 번인지 □에 숫자로 써요.'},
+   {t:'네 변 돌기', p:2, en:'Looping All the Sides', goal:[['gem','보석 모두 줍기']], does:'반복문 안에서 방향 바꾸기', pre:'한 변에서 하는 일이 다른 변에서도 똑같나요?', hint:'한 변을 가서 다음 변 쪽으로 도는 데까지를 한 번으로 묶어요.'},
+   {t:'끝까지 갔다 돌아오기', p:3, en:'To the Edge and Back', goal:[['sw','스위치 모두 켜기']], does:'갔다가 돌아오는 동작 되풀이하기', pre:'스위치를 켜고 나서 Byte는 어디로 돌아와야 할까요?', hint:'가서 → 켜고 → 돌아와서 → 다음 쪽으로 돌기. 여기까지가 한 번이에요.'},
+   {t:'반복 점프', p:4, en:'Loop Jumper', goal:[['gem','보석 모두 줍기']], does:'반복이 끝날 때 처음 방향으로 맞추기', pre:'보석을 줍고 나서 Byte가 어느 쪽을 보고 있어야 다음 반복도 똑같이 될까요?', hint:'한 번의 반복이 끝날 때 Byte가 처음과 같은 쪽을 보고 있어야 해요.'}],
+  adv:[
+   {s:1, t:'가지 뻗기', p:5, en:'Branch Out', goal:[['sw','스위치 모두 켜기']], meet:'함수 안에 반복문, 반복문 안에 함수', ch:'계단 끝까지 가는 동작을 for로 만들어 함수에 넣어 보세요.'},
+   {s:2, t:'보석 농장', p:6, en:'Gem Farm', goal:[['gem','보석 모두'],['sw','스위치 모두']], ch:'한 줄을 푸는 함수를 만들고, 반복문으로 되풀이해요.', think:'한 줄을 끝낸 뒤 다음 줄을 시작하려면 Byte가 어디에서 어느 쪽을 봐야 할까요?'},
+   {s:3, t:'네 곳의 보석 창고', p:7, en:'Four Stash Sweep', goal:[['gem','보석 모두 줍기']], ch:'보석 한 묶음을 줍는 함수를 만들고, 반복문으로 되풀이해요.', think:'마지막 한 번은 반복문 밖에 두는 풀이도 있어요. 왜 그럴까요?'}]},
+ {n:4, ch:'조건문', en:'Conditional Code', c:'var(--c4)',
+  idea:'조건문은 Byte가 스스로 살펴보고 정하게 해요. "만약 ~라면 ~해!"',
+  code:'if isOnClosedSwitch {\n    toggleSwitch()\n} else if isOnGem {\n    collectGem()\n}',
+  words:[['isOnGem','보석 위에 있나요?'],['isOnClosedSwitch','꺼진 스위치 위에 있나요?'],['else','그 밖의 모든 경우']],
+  tip:'칸이 바뀌어도 같은 코드로 풀 수 있어요.',
+  core:[
+   {t:'스위치 확인하기', p:1, en:'Checking for Switches', goal:[['sw','꺼진 스위치만 켜기']], neu:['if isOnClosedSwitch { }'], pre:'이미 켜진 스위치에 toggleSwitch()를 쓰면 어떻게 될까요?', hint:'스위치 칸마다 "꺼져 있으면 켜기"를 물어봐요. 여러 번 실행해서 확인해요.'},
+   {t:'아니면 이것', p:2, en:'Using else if', goal:[['gem','보석은 줍고'],['sw','꺼진 스위치는 켜기']], neu:['else if isOnGem { }'], pre:'칸에 무엇이 있을지 모를 때 Byte가 물어봐야 할 질문은 몇 개인가요?', hint:'if로 하나를 먼저 묻고, 아니면 else if로 다음 것을 물어요.'},
+   {t:'반복하며 살피기', p:3, en:'Looping Conditional Code', goal:[['gem','보석 모두'],['sw','꺼진 스위치 모두']], does:'반복문 안에 조건문 넣기', pre:'Byte는 몇 칸을 가나요? 칸마다 같은 질문을 하면 될까요?', hint:'"한 칸 가기 → 살피고 정하기"를 한 묶음으로 반복해요.'}],
+  adv:[
+   {s:1, t:'조건으로 오르기', p:4, en:'Conditional Climb', goal:[['gem','보석 모두 줍기']], meet:'else: 그 밖의 모든 경우', ch:'"보석이 있으면 ___, 없으면 ___" 빈칸을 먼저 말로 채우고 코드로 옮겨요.'},
+   {s:2, t:'더 똑똑한 함수', p:5, en:'Defining Smarter Functions', goal:[['gem','보석 줍기'],['sw','꺼진 스위치 켜기']], meet:'함수 안에 조건문 넣기', ch:'칸에 따라 알맞게 일하는 함수를 만들어 여러 번 불러요.'},
+   {s:2, t:'갇힌 상자', p:6, en:'Boxed In', goal:[['gem','보석 줍기'],['sw','꺼진 스위치 켜기']], ch:'함수, 반복문, 조건문을 모두 써서 풀어요.', think:'네모의 네 모서리에서 하는 일이 같은가요?'},
+   {s:3, t:'갈림길 정하기', p:7, en:'Decision Tree', goal:[['gem','보석 모두'],['sw','스위치 모두']], ch:'종이에 "보석이면 → ○○ / 스위치면 → ○○" 갈림길 그림을 먼저 그리고 코드로 옮겨요.'}]}
+];
+
+const ICON = {
+  gem:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 18.5 9 10 18.5 1.5 9Z" fill="#7857aa"/><path d="M10 1.5 13.6 9 10 18.5 6.4 9Z" fill="#fff" opacity=".28"/><path d="M1.5 9h17" stroke="#fff" stroke-opacity=".35"/></svg>',
+  sw:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="3.5" fill="#fff" stroke="#172c40" stroke-width="1.7"/><circle cx="10" cy="10" r="4.2" fill="#facc15" stroke="#172c40" stroke-width="1.5"/></svg>',
+  fix:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.3" cy="8.3" r="5.4" fill="none" stroke="#172c40" stroke-width="2.2"/><path d="M12.4 12.4 17.6 17.6" stroke="#172c40" stroke-width="2.8" stroke-linecap="round"/></svg>'
+};
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const hl = s => esc(s).replace(/«(.+?)»/g, '<span class="ph">$1</span>').replace(/\b(func|for|in|if|else)\b/g, '<b class="kw">$1</b>');
+const goal = g => `<div class="goal">${g.map(([k, t]) => `<span>${ICON[k]}${esc(t)}</span>`).join('')}</div>`;
+const find = (L, x) => `<p class="find">앱에서 찾기: ${esc(L.ch)} 챕터 ${x.p}번째 퍼즐 · <i>${esc(x.en)}</i></p>`;
+const box = t => `<span><i class="box"></i>${t}</span>`;
+
+const intro = L => `<article class="card intro" style="--c:${L.c}">
+  <header><span>${L.n}차시 안내</span><b>${esc(L.ch)}</b><i>${esc(L.en)}</i></header>
+  <div class="body">
+    <p class="idea">${esc(L.idea)}</p>
+    ${L.code ? `<pre>${hl(L.code)}</pre>` : ''}
+    <dl>${L.words.map(([a, b]) => `<dt>${hl(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    <p class="tip">${esc(L.tip)}</p>
+    <p>오늘은 <b>기본 미션 ${L.core.length}장</b> → 다 하면 <b>심화 미션 ${L.adv.length}장</b>에 도전해요.</p>
+    <div class="stuck"><b>막혔을 때는 차례대로 · Investigate</b><ol><li>천천히·한 줄씩 실행해 보기</li><li>짝에게 내 코드 설명하기</li><li>세 번 해도 막히면 힌트 보기</li></ol></div>
+  </div>
+</article>`;
+
+const core = (L, x, i) => `<article class="card core" style="--c:${L.c}">
+  <header><span>${L.n}차시 · ${esc(L.ch)}</span><span>기본 미션 ${i + 1} / ${L.core.length}</span></header>
+  <div class="body">
+    <h3>${esc(x.t)}</h3>
+    ${find(L, x)}
+    ${goal(x.goal)}
+    <div><span class="lab">${x.neu ? '새로 쓰는 코드' : '새로 해 볼 것'}</span>${x.neu ? x.neu.map(c => `<code class="chip">${hl(c)}</code>`).join('') : `<p>${esc(x.does)}</p>`}</div>
+    <div class="pre"><span class="lab">P · PREDICT / 실행 전에 예측</span><p>${esc(x.pre)}</p></div>
+    <div class="hint"><span class="lab">I · INVESTIGATE / 막히면</span><p>${esc(x.hint)}</p></div>
+  </div>
+  <footer>${box('성공')}${box('<i class="blank"></i>줄로 풀었어요')}${box('짝에게 근거를 설명했어요')}</footer>
+</article>`;
+
+const adv = (L, x) => `<article class="card adv" style="--c:${L.c}">
+  <header><span>${L.n}차시 · ${esc(L.ch)} · 심화 미션</span><b aria-label="난이도 ${x.s}">${'★'.repeat(x.s)}${'☆'.repeat(3 - x.s)}</b></header>
+  <div class="body">
+    <h3>${esc(x.t)}</h3>
+    ${find(L, x)}
+    ${goal(x.goal)}
+    ${x.meet ? `<div><span class="lab">새로 만나는 것</span><p>${esc(x.meet)}</p></div>` : ''}
+    <div class="pre"><span class="lab">M · MODIFY / 도전</span><p>${esc(x.ch)}</p></div>
+    ${x.think ? `<div class="hint"><span class="lab">I · INVESTIGATE / 생각해 보기</span><p>${esc(x.think)}</p></div>` : ''}
+  </div>
+  <footer>${box('성공')}${box('도전까지 성공')}${box('다른 풀이 비교')}</footer>
+</article>`;
+
+const list = (L, arr) => `<ol>${arr.map(x => `<li><b>${x.p}</b>${esc(x.t)} <i>${esc(x.en)}</i></li>`).join('')}</ol>`;
+document.getElementById('plan').innerHTML = LESSONS.map(L => `<tr><td class="ch">${L.n}차시<span>${esc(L.ch)}</span></td><td>${list(L, L.core)}</td><td>${list(L, L.adv)}</td></tr>`).join('');
+
+document.getElementById('lessons').innerHTML = LESSONS.map(L => {
+  const cards = [intro(L), ...L.core.map((x, i) => core(L, x, i)), ...L.adv.map(x => adv(L, x))];
+  const sheets = [];
+  for (let i = 0; i < cards.length; i += 4) sheets.push(`<div class="sheet">${cards.slice(i, i + 4).join('')}</div>`);
+  return `<section class="lesson" id="l${L.n}"><h2><i style="background:${L.c}"></i>${L.n}차시 · ${esc(L.ch)}<small>${esc(L.en)} · 기본 ${L.core.length}장 + 심화 ${L.adv.length}장</small></h2><div class="sheets">${sheets.join('')}</div></section>`;
+}).join('');
+}
+</script>
+</body>
+</html>
